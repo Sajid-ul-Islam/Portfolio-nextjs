@@ -246,18 +246,41 @@ export default function HomeClient() {
 
             {/* Quick Link Actions - placed at the bottom */}
             <div className="z-10 flex flex-row items-center justify-between gap-4 flex-wrap mt-2 pt-6 border-t border-white/5 w-full">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <SocialLinks />
               </div>
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-[var(--vscode-accent)] text-white font-bold text-xs uppercase tracking-widest font-mono rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-md shadow-[var(--vscode-accent)]/20 group/resume"
-              >
-                <Download size={14} className="group-hover/resume:-translate-y-0.5 transition-transform" />
-                Download Resume
-              </a>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <Link
+                  href="/experience"
+                  onClick={() => soundFx.playTabSwitch()}
+                  className="min-h-[44px] sm:min-h-0 flex items-center px-3 py-2.5 sm:py-2 text-xs font-mono text-[var(--vscode-text-primary)] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-lg transition-colors"
+                >
+                  Experience
+                </Link>
+                <Link
+                  href="/projects"
+                  onClick={() => soundFx.playTabSwitch()}
+                  className="min-h-[44px] sm:min-h-0 flex items-center px-3 py-2.5 sm:py-2 text-xs font-mono text-[var(--vscode-text-primary)] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-lg transition-colors"
+                >
+                  Projects
+                </Link>
+                <Link
+                  href="/skills"
+                  onClick={() => soundFx.playTabSwitch()}
+                  className="min-h-[44px] sm:min-h-0 flex items-center px-3 py-2.5 sm:py-2 text-xs font-mono text-[var(--vscode-text-primary)] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-lg transition-colors"
+                >
+                  Skills
+                </Link>
+                <a
+                  href={personalInfo.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] sm:min-h-0 flex items-center gap-2 px-4 py-2.5 sm:py-2 bg-[var(--vscode-accent)] text-white font-bold text-xs uppercase tracking-widest font-mono rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-md shadow-[var(--vscode-accent)]/20 group/resume"
+                >
+                  <Download size={14} className="group-hover/resume:-translate-y-0.5 transition-transform" />
+                  Download Resume
+                </a>
+              </div>
             </div>
           </div>
         </motion.header>

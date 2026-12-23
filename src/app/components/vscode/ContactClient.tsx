@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { LuAlertCircle, LuCheckCircle, LuSend, LuMapPin, LuMail, LuPhone } from "react-icons/lu";
+import { LuMapPin, LuMail, LuPhone } from "react-icons/lu";
+import { CheckCircle, AlertCircle, Send } from "lucide-react";
 import { motion } from "framer-motion";
 
 import SocialLinks from "./SocialLinks";
@@ -209,7 +210,7 @@ export default function ContactClient() {
 
               {status === "success" ? (
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center bg-[var(--vscode-accent)]/5 border border-[var(--vscode-accent)]/20 rounded-2xl animate-fade-in shadow-inner">
-                  <LuCheckCircle size={44} className="text-[var(--vscode-accent)] mb-4" />
+                  <CheckCircle size={44} className="text-[var(--vscode-accent)] mb-4" />
                   <h3 className="text-lg font-bold text-[var(--vscode-text-primary)] mb-1 font-mono uppercase tracking-wider">
                     Message Sent
                   </h3>
@@ -315,7 +316,7 @@ export default function ContactClient() {
 
                   {status === "error" && (
                     <div className="flex items-center gap-2 p-3.5 bg-red-500/10 border border-red-500/20 rounded-xl">
-                      <LuAlertCircle size={14} className="text-red-400" />
+                      <AlertCircle size={14} className="text-red-400" />
                       <span className="text-[10px] text-red-400 font-bold uppercase tracking-wide font-mono">
                         {errorMessage || "Transmission failure: Signal Interrupted"}
                       </span>
@@ -334,7 +335,7 @@ export default function ContactClient() {
                       {status === "loading" ? "Transmitting..." : (
                         <>
                           Send Message
-                          <LuSend size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                          <Send size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                         </>
                       )}
                     </span>

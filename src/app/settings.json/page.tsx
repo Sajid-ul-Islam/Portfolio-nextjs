@@ -5,7 +5,8 @@ import { useTheme } from "../lib/themeContext";
 import { useAccent, ACCENT_PRESETS } from "../lib/accentContext";
 import { useIconTheme, ICON_THEMES } from "../lib/iconContext";
 import { useAesthetic, AESTHETIC_PRESETS } from "../lib/aestheticContext";
-import { LuSave, LuRefreshCw, LuSliders, LuCode, LuCheck, LuPalette, LuLayoutGrid, LuSparkles } from "react-icons/lu";
+import { LuSave, LuRefreshCw, LuCode, LuCheck, LuPalette, LuLayoutGrid, LuSparkles } from "react-icons/lu";
+import { Sliders } from "lucide-react";
 import Button from "../components/vscode/Button";
 import { cn } from "@/lib/cn";
 
@@ -178,7 +179,7 @@ export default function SettingsJsonPage() {
             <LuCheck size={12} /> Saved
           </span>}
           <Button variant="secondary" className="px-3.5 py-1.5 h-auto text-vscode-xs gap-1.5 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10" onClick={handleStandardDefault}>
-            <LuSliders size={12} />
+            <Sliders size={12} />
             Standard Default
           </Button>
           <Button variant="secondary" className="px-3.5 py-1.5 h-auto text-vscode-xs gap-1.5 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10" onClick={handleReset}>
@@ -197,7 +198,7 @@ export default function SettingsJsonPage() {
         {/* Left Side: Visual GUI Editor */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6 border-r border-[var(--vscode-border)] bg-black/10">
           <div className="flex items-center gap-2 pb-3 border-b border-white/5">
-            <LuSliders className="text-[var(--vscode-accent)]" size={18} />
+            <Sliders className="text-[var(--vscode-accent)]" size={18} />
             <h2 className="text-vscode-base font-bold text-[var(--vscode-text-primary)]">User Interface settings</h2>
           </div>
 

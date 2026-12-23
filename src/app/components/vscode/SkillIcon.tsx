@@ -6,14 +6,11 @@ import {
   SiPandas,
   SiNumpy,
   SiScikitlearn,
-  SiPowerbi,
-  SiTableau,
   SiGoogleanalytics,
   SiPostgresql,
   SiMysql,
   SiGooglecloud,
   SiR,
-  SiMicrosoftexcel,
   SiGit,
   SiGithub,
   SiTelegram,
@@ -23,10 +20,11 @@ import {
   SiNextdotjs,
   SiTailwindcss,
   SiStreamlit,
-  SiOpenai,
   SiPytorch,
   SiTensorflow,
+  SiPowers,
 } from "react-icons/si";
+import { Table, ChartBar, Power as PowerIcon } from "lucide-react";
 import {
   LuBot,
   LuBrain,
@@ -40,8 +38,8 @@ import {
   LuTrendingUp,
   LuUsers,
   LuWorkflow,
-  LuCode2,
-  LuLineChart,
+  LuCode,
+  LuChartLine,
 } from "react-icons/lu";
 import { cn } from "@/lib/cn";
 
@@ -76,10 +74,10 @@ export default function SkillIcon({ name, size = 18, className }: SkillIconProps
 
   // BI & Visualization
   if (n.includes("power bi") || n.includes("powerbi")) {
-    return <SiPowerbi size={size} className={cn("text-[#F2C811]", className)} />;
+    return <PowerIcon size={size} className={cn("text-[#F2C811]", className)} />;
   }
   if (n.includes("tableau")) {
-    return <SiTableau size={size} className={cn("text-[#E97627]", className)} />;
+    return <SiPowers size={size} className={cn("text-[#E97627]", className)} />;
   }
   if (n.includes("google analytics") || n.includes("analytics")) {
     if (n.includes("r,")) {
@@ -88,7 +86,7 @@ export default function SkillIcon({ name, size = 18, className }: SkillIconProps
     return <SiGoogleanalytics size={size} className={cn("text-[#E37400]", className)} />;
   }
   if (n.includes("excel")) {
-    return <SiMicrosoftexcel size={size} className={cn("text-[#107C41]", className)} />;
+    return <Table size={size} className={cn("text-[#107C41]", className)} />;
   }
 
   // Databases & SQL
@@ -118,6 +116,7 @@ export default function SkillIcon({ name, size = 18, className }: SkillIconProps
   if (n.includes("chatbot") || n.includes("bot")) {
     return <LuBot size={size} className={cn("text-[#38BDF8]", className)} />;
   }
+
   if (n.includes("hugging")) {
     return <span style={{ fontSize: `${size}px`, lineHeight: 1 }} className={cn("inline-flex items-center justify-center", className)}>🤗</span>;
   }

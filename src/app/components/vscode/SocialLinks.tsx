@@ -3,11 +3,12 @@
 import React from "react";
 import {
   SiGithub,
-  SiLinkedin,
   SiX,
   SiWhatsapp,
   SiStreamlit,
 } from "react-icons/si";
+import { Link } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { LuGlobe, LuFileText, LuSparkles, LuRocket } from "react-icons/lu";
 
 import { socialLinks } from "../../data/portfolio";
@@ -21,9 +22,9 @@ function HuggingFaceIcon({ size = 14, className = "" }: { size?: number; classNa
   );
 }
 
-const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const iconMap: Record<string, LucideIcon | React.ComponentType<{ size?: number; className?: string }>> = {
   github: SiGithub,
-  linkedin: SiLinkedin,
+  linkedin: Link,
   twitter: SiX,
   x: SiX,
   huggingface: HuggingFaceIcon,

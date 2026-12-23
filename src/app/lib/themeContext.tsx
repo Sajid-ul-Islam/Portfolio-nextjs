@@ -24,11 +24,9 @@ export function useTheme() {
         // Smooth crossfade between themes using the View Transitions API (progressive enhancement)
         if (
             typeof document !== "undefined" &&
-            // @ts-expect-error - startViewTransition is not yet in all lib.dom versions
             typeof document.startViewTransition === "function" &&
             !window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
-            // @ts-expect-error - startViewTransition is not yet in all lib.dom versions
             document.startViewTransition(() => setNextTheme(newTheme));
         } else {
             setNextTheme(newTheme);

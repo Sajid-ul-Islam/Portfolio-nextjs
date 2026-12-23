@@ -2,7 +2,6 @@
 
 import React from "react";
 import {
-  SiCss3,
   SiHtml5,
   SiJavascript,
   SiJson,
@@ -14,7 +13,6 @@ import {
   SiPostgresql,
   SiNextdotjs,
   SiGo,
-  SiTableau,
   SiTelegram,
   SiWhatsapp,
   SiTailwindcss,
@@ -24,7 +22,10 @@ import {
   SiStreamlit,
   SiNodedotjs,
   SiGit,
+  SiCss,
+  SiPowers,
 } from "react-icons/si";
+import { Table } from "lucide-react";
 import {
   LuFile,
   LuFileText,
@@ -133,7 +134,7 @@ export default function FileIcon({ filename, size = 16, className }: FileIconPro
     case "html":
       return <SiHtml5 {...iconProps} />;
     case "css":
-      return <SiCss3 {...iconProps} />;
+      return <SiCss {...iconProps} />;
     case "scss":
       return <SiSass {...iconProps} />;
     case "md":
@@ -144,7 +145,10 @@ export default function FileIcon({ filename, size = 16, className }: FileIconPro
     case "sql":
       return <SiPostgresql {...iconProps} />;
     case "tableau":
-      return <SiTableau {...iconProps} />;
+      return <SiPowers {...iconProps} />;
+    case "xls":
+    case "xlsx":
+      return <Table {...iconProps} />;
     case "go":
       return <SiGo {...iconProps} />;
     case "tw":

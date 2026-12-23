@@ -142,6 +142,65 @@ export const testimonials: Testimonial[] = [
 
 export const projects: Project[] = [
   {
+    id: "tableau-muslim-population-ethnicity",
+    title: "Muslim Population by Ethnicity — Tableau BI Dashboard",
+    description:
+      "Interactive Tableau Public data visualization exploring global Muslim population distribution across ethnicities, regions, and demographic segments.",
+    longDescription:
+      "An interactive Business Intelligence dashboard published on Tableau Public that visualizes Muslim population distribution by ethnicity. Designed for clear demographic storytelling with interactive filtering, regional breakdowns, and comparative visual analytics.",
+    image: "https://public.tableau.com/static/images/Mu/MuslimPopulationbyEthinicity/Dashboard1/1.png",
+    technologies: ["Tableau", "Data Visualization", "Business Intelligence", "Demographic Analytics"],
+    liveUrl: "https://public.tableau.com/views/MuslimPopulationbyEthinicity/Dashboard1",
+    featured: true,
+    caseStudy: {
+      role: "Data & BI Analyst",
+      problem:
+        "Demographic data across ethnicities and regions is often fragmented in static tables, making comparative analysis difficult.",
+      solution:
+        "Built an interactive Tableau Public dashboard with multi-dimensional filtering and visual breakdowns to surface ethnic and regional population patterns.",
+      highlights: [
+        "Published interactive dashboard on Tableau Public with full toolbar and tab navigation",
+        "Structured demographic dataset for clean cross-filtering and comparative visual storytelling",
+      ],
+    },
+  },
+  {
+    id: "global-economical-analytics",
+    title: "Global Economical Analytics — ML & KPI Web App",
+    description:
+      "Interactive Hugging Face Space displaying global economic KPIs by country and organization, powered by machine learning models and Python data analytics.",
+    longDescription:
+      "Built as part of the PGD in Data Science & Business Analytics (2025), Global Economical Analytics is an interactive web application hosted on Hugging Face Spaces that surfaces macroeconomic KPIs across countries and organizations using ML models and Python analytics.",
+    image: "/img/projects/platform.png",
+    technologies: ["Python", "Machine Learning", "Pandas", "Plotly", "Data Analytics", "Hugging Face"],
+    liveUrl: "https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics",
+    featured: true,
+    caseStudy: {
+      role: "Data & BI Analyst",
+      timeline: "2025",
+      problem:
+        "Macroeconomic indicators across countries and global organizations are difficult to compare and forecast without unified interactive tooling.",
+      solution:
+        "Built and deployed an end-to-end Python analytics and ML web application on Hugging Face Spaces for interactive KPI exploration.",
+      highlights: [
+        "Implemented machine learning models alongside interactive KPI visualizations",
+        "Deployed live on Hugging Face Spaces for public self-serve exploration",
+      ],
+    },
+  },
+  {
+    id: "streamlit-analytics-suite",
+    title: "Interactive Data & BI Apps — Streamlit Suite",
+    description:
+      "Collection of interactive Python and Streamlit data applications for exploratory data analysis, reporting, and business intelligence.",
+    longDescription:
+      "A suite of live Streamlit web applications demonstrating rapid BI prototyping, interactive filtering, and Python-based data storytelling.",
+    image: "/img/projects/platform.png",
+    technologies: ["Python", "Streamlit", "Pandas", "NumPy", "Plotly", "Data Visualization"],
+    liveUrl: "https://share.streamlit.io/user/saajiidi",
+    featured: true,
+  },
+  {
     id: "cybrcraft",
     title: "CybrCraft — Software Solution Company",
     description:
@@ -1307,67 +1366,58 @@ export const menuItems: MenuItem[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: "Forward Deployed Engineering (FDE)",
-    skills: [
-      { name: "Enterprise Solutions Architecture", category: "Core" },
-      { name: "Client-Facing Engineering & Discovery", category: "Core" },
-      { name: "Agentic AI & Custom RAG Deployment", category: "AI" },
-      { name: "Rapid Prototyping & PoC Delivery", category: "Core" },
-      { name: "Data Pipeline Integration (SQL, BigQuery)", category: "Data" },
-      { name: "Business Value & ROI Engineering", category: "Core" },
-      { name: "Domain Immersion & Technical Scoping", category: "Core" },
-    ],
-  },
-  {
-    name: "Forecasting & Machine Learning",
+    name: "Programming & Data Analysis",
     skills: [
       { name: "Python", category: "Data" },
+      { name: "SQL", category: "Data" },
+      { name: "JavaScript", category: "Core" },
+      { name: "TypeScript", category: "Core" },
       { name: "Pandas", category: "Data" },
       { name: "NumPy", category: "Data" },
+      { name: "Plotly", category: "Data" },
       { name: "Scikit-learn", category: "Data" },
+      { name: "Data Cleaning & EDA", category: "Data" },
     ],
   },
   {
-    name: "BI & Dashboards",
+    name: "BI & Reporting",
     skills: [
-      { name: "Power BI (DAX, Modeling)", category: "BI" },
+      { name: "Power BI", category: "BI" },
+      { name: "DAX", category: "BI" },
       { name: "Tableau", category: "BI" },
+      { name: "Microsoft Excel", category: "BI" },
+      { name: "Google Sheets", category: "BI" },
+      { name: "PowerPoint", category: "BI" },
       { name: "Google Analytics", category: "Data" },
     ],
   },
   {
-    name: "Data Engineering & Core Operations",
+    name: "Application & Integration",
     skills: [
-      { name: "SQL (MySQL, PostgreSQL, BigQuery)", category: "Data" },
-      { name: "Analytics (R, Excel)", category: "Data" },
-      { name: "End-to-End Analytics Pipelines", category: "Core" },
-      { name: "Data-Driven Decision Making", category: "Core" },
-      { name: "Business Intelligence", category: "Core" },
-      { name: "Data Analysis", category: "Core" },
-      { name: "Marketplace Analysis", category: "Core" },
-      { name: "Strategic Planning", category: "Core" },
-      { name: "Cross Functional Teams", category: "Core" },
-      { name: "Agile Development & Scrum", category: "Core" },
+      { name: "React Native", category: "Core" },
+      { name: "React", category: "Core" },
+      { name: "Next.js", category: "Core" },
+      { name: "API Integration & Sync", category: "Core" },
     ],
   },
   {
-    name: "Product & Strategy",
+    name: "Business & Operations",
     skills: [
-      { name: "Product Strategy", category: "Product" },
-      { name: "Problem Definition", category: "Product" },
-      { name: "Stakeholder Alignment", category: "Product" },
-      { name: "UX Design & Research", category: "Product" },
-      { name: "Agile & Scrum", category: "Product" },
-      { name: "Product Documentation", category: "Product" },
+      { name: "Business Analysis", category: "Core" },
+      { name: "Requirements Gathering", category: "Core" },
+      { name: "CRM Analysis", category: "Core" },
+      { name: "Sales & Operational Reporting", category: "Core" },
+      { name: "Order-Fulfilment Workflows", category: "Core" },
+      { name: "Process & Workflow Automation", category: "Core" },
+      { name: "Cross-Functional Alignment", category: "Core" },
     ],
   },
   {
-    name: "AI Systems & Source Control",
+    name: "AI-Assisted Development & Systems",
     skills: [
-      { name: "Agentic RAG", category: "AI" },
-      { name: "RAG Pipelines", category: "AI" },
-      { name: "Telegram Chatbots", category: "AI" },
-      { name: "WhatsApp Chatbots", category: "AI" },
+      { name: "AI-Agent-Assisted Coding", category: "AI" },
+      { name: "Agentic RAG & Pipelines", category: "AI" },
+      { name: "Telegram & WhatsApp Chatbots", category: "AI" },
       { name: "Source Control (Git & GitHub)", category: "Core" },
     ],
   },
@@ -1395,20 +1445,41 @@ export const experiences: Experience[] = [
   {
     id: "deencommerce",
     title: "Business Analyst",
-    company: "Deen Commerce",
-    location: "Mirpur, Dhaka",
-    startDate: "June 2025",
+    company: "DEEN Commerce",
+    location: "Dhaka, Bangladesh",
+    startDate: "Jan 2025",
     current: true,
     website: "https://deencommerce.com/",
     description:
-      "Leading end-to-end product ownership for business analytics — from problem definition and stakeholder alignment to dashboard design and implementation. Architecting the weekly performance reporting product used by the leadership team.",
+      "Develop sales and business analysis dashboards alongside day-to-day sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 monthly orders during campaigns.",
     highlights: [
-      "Designed and shipped the Deen Ops operational dashboard, becoming the team's single source of truth for daily metrics",
-      "Architected a BI product for weekly stakeholder reporting — automating a previously manual process and enabling self-serve insights",
-      "Defined CRM product strategy, identifying pipeline bottlenecks through data analysis and proposing actionable improvements",
+      "Develop sales and business analysis dashboards alongside day-to-day sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 monthly orders during campaigns",
+      "Analyze sales, order-fulfilment, and CRM data to support operational monitoring and management decision-making",
+      "Automated recurring order-processing and reporting workflows—replacing manual address verification with a Pathao API address-normalization/validation pipeline and syncing courier customer ratings directly into the internal workspace",
+      "Built automated daily sales and order-dispatch reporting pipelines to eliminate repetitive manual spreadsheet compilation across 1,000+ regular and 1,500–2,000 campaign monthly orders",
+      "Collaborate cross-functionally across Sales, Creative, CRM, and Marketing teams and regularly present reports and recommendations to management",
     ],
-    technologies: ["Product Ownership", "CRM", "Business Intelligence", "Strategy"],
+    technologies: ["SQL", "Python", "Power BI", "DAX", "Excel", "Pathao API", "CRM", "Workflow Automation"],
     logo: "https://www.google.com/s2/favicons?domain=deencommerce.com&sz=128",
+  },
+  {
+    id: "thrivingskills-mobile",
+    title: "Mobile App Developer (Part-Time Contractual)",
+    company: "Thriving Skills",
+    location: "Contractual",
+    startDate: "Oct 2024",
+    current: true,
+    website: "https://thrivingskills.com/",
+    description:
+      "Initiated the company's mobile-app initiative and independently leads ongoing React Native development using AI-agent-assisted coding workflows.",
+    highlights: [
+      "Initiated the company's mobile-app initiative and contributed to defining its core features and application direction",
+      "Initially collaborated with a team and now independently leads ongoing app development using React Native and AI-agent-assisted coding workflows",
+      "Built end-to-end e-learning features supporting course browsing, student enrollment, payment processing, learning materials, course progress tracking, and course watching/learning",
+      "Completed both Android (APK) and iOS builds; the application is currently in the preview and testing phase ahead of planned store publication",
+    ],
+    technologies: ["React Native", "JavaScript", "TypeScript", "AI-Assisted Development", "Android", "iOS"],
+    logo: "https://www.google.com/s2/favicons?domain=thrivingskills.com&sz=128",
   },
   {
     id: "nztex",
@@ -1444,19 +1515,20 @@ export const experiences: Experience[] = [
   },
   {
     id: "daraz",
-    title: "Jr. Executive – Marketplace",
-    company: "Daraz Bangladesh Ltd.",
-    location: "Banani, Dhaka",
+    title: "Jr. Executive, Marketplace",
+    company: "Daraz Bangladesh",
+    location: "Bangladesh",
     startDate: "Jan 2020",
     endDate: "Jan 2022",
     description:
-      "Treated partner acquisition as a product problem — designing outreach workflows, iterating on conversion data, and building dashboards that became the team's single source of truth.",
+      "Supported seller acquisition and product acquisition, managing relationships with 150+ marketplace sellers, including 5+ Daraz Mall sellers.",
     highlights: [
-      "Drove a 50% increase in partner acquisitions by treating outreach as a product funnel — identifying segments, designing workflows, and iterating based on conversion metrics",
-      "Built vendor performance dashboards that became the team's go-to tool for weekly reviews and strategic decisions",
-      "Managed key accounts and increased client satisfaction by 20% through data-driven relationship management",
+      "Supported seller acquisition and product acquisition, managing relationships with 150+ marketplace sellers, including 5+ Daraz Mall sellers",
+      "Worked with category-wise Key Account Managers (KAMs) and top sellers during campaigns on product-price optimization, considering seller stock levels and competitor prices inside and outside Daraz",
+      "Contributed to a team-wide improvement in seller acquisition: the reported average increased from 12–15 to 25–30 sellers per agent per month (2020 vs. 2021) after executing a targeted follow-up approach with existing unverified sellers",
+      "Ranked 4th in the 11.11 campaign (2021) and 3rd in 12.12 seller cost-optimization support among KAM teams",
     ],
-    technologies: ["Marketplace", "Product Analytics", "Dashboard Design"],
+    technologies: ["Marketplace", "Seller Acquisition", "Price Optimization", "Key Account Management"],
     logo: "https://www.google.com/s2/favicons?domain=daraz.com.bd&sz=128",
   },
   {
@@ -1496,18 +1568,19 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
   {
     institution: "Academy of Business Professionals",
-    degree: "PGD in Data Science & Business Analytics",
+    degree: "Postgraduate Diploma (PGD), Data Science & Business Analytics",
     year: "2025",
-    description: "Focus on Data Analytics, Product Thinking, and Business Intelligence.",
+    description:
+      "Project: Global Economical Analytics (https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics) — Built a web application displaying global economic KPIs by country and organization, implementing machine learning models and data analytics tools.",
     link: "https://abpbd.org/",
     logo: "https://www.google.com/s2/favicons?domain=abpbd.org&sz=128",
   },
   {
     institution: "North South University",
-    degree: "BSc in Computer Science & Engineering",
+    degree: "BSc in Computer Science & Engineering (CSE)",
     year: "2019",
     description:
-      "Publication: 'Categorizing self-narrated stories into distinct themes' (ICT Analysis and Applications, 2020).",
+      "Research Publication: Data Mining Techniques to Categorize Single Paragraph-Formed Self-Narrated Stories — Published in ICT Analysis and Applications (Proceedings of ICT4SD 2020, Volume 2, Pages 701–714).",
     link: "https://www.northsouth.edu",
     logo: "https://www.google.com/s2/favicons?domain=northsouth.edu&sz=128",
   },
@@ -1531,23 +1604,26 @@ export const education: Education[] = [
 
 export const personalInfo = {
   name: "Sajid Islam",
-  title: "Co-Founder @ CybrCraft | Forward Deployed Engineer & Solutions Architect",
+  title: "Data & Business Intelligence (BI) Analyst | Co-Founder @ CybrCraft",
   email: "sajid.islam.chowdhury@gmail.com",
   whatsapp: "https://wa.me/+8801824526054?text=",
   github: "https://github.com/Sajid-ul-Islam",
-  huggingface: "https://huggingface.co/Sajid-ul-Islam",
+  huggingface: "https://huggingface.co/spaces/Sajid-ul-Islam/",
+  streamlit: "https://share.streamlit.io/user/saajiidi",
+  linkedin: "https://linkedin.com/in/sajidislamchowdhury",
+  portfolio: "https://sajid-ul-islam.github.io/",
   resumeUrl:
     "https://drive.google.com/file/d/1V5hGl1LIDtOWRn8hgcAtzNwxDfWwI1L_/view?usp=drive_link",
-  bio: "Co-Founder of CybrCraft (cybrcraft.com) and Forward Deployed Engineer with deep expertise bridging cutting-edge AI / software architecture and real enterprise operations. Proven track record of embedding directly with business domains, converting complex stakeholder problems into robust technical architectures, and shipping production-grade digital products, Agentic AI workflows, and analytics intelligence platforms for enterprises and e-commerce leaders like Daraz (Alibaba Group) and Deen Commerce. Specialized in Full-Stack Web Stacks (Next.js/React), Python, SQL Pipelines, and Enterprise AI Systems.",
+  bio: "Data and Business Intelligence Analyst combining e-commerce operations, marketplace performance, reporting, data analysis, and workflow automation. Builds practical reporting solutions for sales and order fulfilment, works with CRM and operational data, and translates business needs into clear analysis and process improvements. Technical toolkit includes SQL, Python, Excel, Power BI, DAX, Tableau, Pandas, NumPy, and Plotly, backed by a BSc in Computer Science & Engineering and a PGD in Data Science & Business Analytics.",
 };
 
 
 
 export const metrics = [
-  { label: "Products Shipped", value: "15+", sub: "Dashboards & Tools" },
-  { label: "Stakeholders Served", value: "10+", sub: "Teams & Leadership" },
-  { label: "Domains", value: "5+", sub: "E-commerce, BI, FinTech" },
-  { label: "Years Experience", value: "2+", sub: "Analytics & Product" },
+  { label: "Dashboards & Tools", value: "15+", sub: "BI & Automation" },
+  { label: "Monthly Orders", value: "2,000+", sub: "Campaign Ops" },
+  { label: "Domains", value: "5+", sub: "E-commerce, BI, EdTech" },
+  { label: "Years Experience", value: "4+", sub: "Data, BI & Ops" },
 ];
 
 export const family = [

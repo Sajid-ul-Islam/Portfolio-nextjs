@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { LuChevronDown, LuChevronRight, LuCode2, LuSparkles, LuLayers } from "react-icons/lu";
+import { LuChevronDown, LuChevronRight, LuCode, LuSparkles, LuLayers } from "react-icons/lu";
 import { motion } from "framer-motion";
 
 import { skillGroups } from "../../data/portfolio";
@@ -52,6 +52,7 @@ function SkillCard({ name, category }: SkillCardProps) {
       <div className="w-8 h-8 flex-shrink-0 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors border border-white/5">
         <SkillIcon name={name} size={18} />
       </div>
+
       <div className="flex flex-col min-w-0 flex-1">
         <span className="text-vscode-sm text-[var(--vscode-text-primary)] font-sans font-medium truncate group-hover:text-white transition-colors">
           {name}
