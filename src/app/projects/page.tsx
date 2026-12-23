@@ -14,7 +14,6 @@ import { soundFx } from "@/app/lib/soundFx";
 
 // Top-tier project IDs matching the strategic reordering
 const TOP_PROJECT_IDS = [
-  "cybrcraft",
   "deen-commerce",
   "deakho-tv",
   "agentic-rag",
@@ -144,17 +143,13 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
       exit="exit"
       custom={index}
       layout
-      whileHover={{ scale: 1.01 }}
       className={cn(
-        "group flex flex-col overflow-hidden future-hud-card",
-        "glass-panel border border-[var(--vscode-border)] bg-white/[0.01]",
-        "hover:border-[var(--vscode-accent)]/30 hover:bg-white/[0.03]",
-        "transition-all duration-300 rounded-2xl shadow-sm relative"
+        "group flex flex-col overflow-hidden",
+        "glass-panel border border-[var(--vscode-border)] bg-[var(--vscode-card-bg)]",
+        "hover:border-white/20 hover:bg-white/[0.04]",
+        "transition-[border-color,background-color] duration-200 rounded-xl relative"
       )}
     >
-      {/* Glow accent */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--vscode-accent)]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
       <Link
         href={`/projects/${project.id}`}
         onClick={() => soundFx.playTabSwitch()}
@@ -208,25 +203,26 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
           ) : null}
         </div>
 
-        <div className="flex items-center gap-4 mt-auto pt-4 border-t border-white/5 font-mono mt-5">
+        {(project.liveUrl || project.githubUrl) && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-auto pt-4 border-t border-white/5 font-mono">
           {project.liveUrl ? (
             <>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-vscode-sm font-semibold text-[var(--vscode-accent)] hover:text-[var(--vscode-text-linkHover)] transition-colors group/link"
+                className="flex items-center gap-1.5 text-vscode-xs font-semibold text-[var(--vscode-accent)] hover:text-[var(--vscode-text-linkHover)] transition-colors whitespace-nowrap group/link"
               >
-                <LuExternalLink size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                <LuExternalLink size={13} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                 Live Demo
               </a>
               <Link
                 href={`/github-pages?site=${project.id === "deen-commerce" ? "deencommerce" : project.id}&url=${encodeURIComponent(project.liveUrl)}`}
-                className="flex items-center gap-1.5 text-vscode-sm font-semibold text-[var(--vscode-text-secondary)] hover:text-white transition-colors"
+                className="flex items-center gap-1.5 text-vscode-xs font-medium text-[var(--vscode-text-secondary)] hover:text-white transition-colors whitespace-nowrap"
                 title="Open in VS Code Live Browser"
               >
-                <LuGlobe size={14} className="text-[var(--vscode-accent)]" />
-                Live Browser
+                <LuGlobe size={13} className="text-[var(--vscode-accent)]" />
+                Browser
               </Link>
             </>
           ) : null}
@@ -235,13 +231,14 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-vscode-sm font-semibold text-[var(--vscode-text-secondary)] hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-vscode-xs font-medium text-[var(--vscode-text-secondary)] hover:text-white transition-colors whitespace-nowrap"
             >
-              <LuGithub size={14} />
-              Source Code
+              <LuGithub size={13} />
+              Source
             </a>
           ) : null}
         </div>
+        )}
       </div>
     </motion.div>
   );
@@ -321,10 +318,10 @@ export default function ProjectsPage() {
                   setActiveFilter(cat.id);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-vscode-xs font-semibold font-mono uppercase tracking-wide transition-all duration-300",
+                  "flex items-center gap-2.5 px-4 py-2 rounded-lg text-vscode-xs font-semibold font-mono uppercase tracking-wide transition-[background-color,border-color,color] duration-150",
                   isActive
-                    ? "bg-[var(--vscode-accent)] text-white shadow-md shadow-[var(--vscode-accent)]/20"
-                    : "bg-white/[0.01] text-[var(--vscode-text-secondary)] border border-[var(--vscode-border)] hover:border-[var(--vscode-accent)]/30 hover:bg-white/5 hover:text-white"
+                    ? "bg-[var(--vscode-accent)] text-[#0d1117]"
+                    : "bg-white/[0.02] text-[var(--vscode-text-secondary)] border border-[var(--vscode-border)] hover:border-white/20 hover:bg-white/5 hover:text-white"
                 )}
               >
                 {cat.id === "all" && <LuLayoutGrid size={12} />}
@@ -332,9 +329,9 @@ export default function ProjectsPage() {
                 {cat.label}
                 <span
                   className={cn(
-                    "ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold transition-colors font-mono",
+                    "ml-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums font-mono",
                     isActive
-                      ? "bg-white/20 text-white"
+                      ? "bg-black/15 text-[#0d1117]"
                       : "bg-white/5 text-[var(--vscode-text-secondary)] border border-white/5"
                   )}
                 >
@@ -370,10 +367,10 @@ export default function ProjectsPage() {
             <button
               onClick={() => setShowAll(!showAll)}
               className={cn(
-                "px-6 py-3 text-xs font-bold font-mono uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-[0.98]",
+                "px-6 py-2.5 text-xs font-semibold font-mono uppercase tracking-wider rounded-lg transition-[background-color,opacity,transform] duration-150 active:scale-[0.98]",
                 showAll
-                  ? "bg-[var(--vscode-accent)]/10 text-[var(--vscode-accent)] border border-[var(--vscode-accent)]/20 hover:bg-[var(--vscode-accent)]/20 shadow-sm"
-                  : "bg-[var(--vscode-accent)] text-white hover:opacity-95 shadow-md shadow-[var(--vscode-accent)]/20"
+                  ? "bg-[var(--vscode-accent)]/10 text-[var(--vscode-accent)] border border-[var(--vscode-accent)]/20 hover:bg-[var(--vscode-accent)]/20"
+                  : "bg-[var(--vscode-accent)] text-[#0d1117] hover:opacity-90"
               )}
             >
               {showAll ? "Show Featured Only" : `Explore All Projects (${otherProjects.length + topProjects.length})`}

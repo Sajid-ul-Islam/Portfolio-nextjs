@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ProjectEstimator from "../components/vscode/ProjectEstimator";
 
 export const metadata: Metadata = {
-  title: "Project Scope & Architecture Estimator | CybrCraft & Sajid Islam",
+  title: "Project Scope & Architecture Estimator | Sajid Islam",
   description:
     "Interactive software solution scope calculator. Configure custom web apps, e-commerce platforms, LMS academies, and AI bot workflows with instant timeline estimates.",
 };

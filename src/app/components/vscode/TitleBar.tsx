@@ -279,19 +279,6 @@ export default function TitleBar({ onMenuClick, isMobile }: TitleBarProps) {
       <div className="flex items-center h-full flex-shrink-0">
         {!isMobile && (
           <div className="flex items-center h-full mr-1">
-            {/* Turbo Overclock Futuristic Toggle */}
-            <button
-              onClick={() => {
-                soundFx.playGlitch();
-                document.documentElement.classList.toggle("overclock-active");
-                showNotification("⚡ OVERCLOCK // QUANTUM PROTOCOL TOGGLED");
-              }}
-              className="flex items-center gap-1 px-2 h-6 text-[10px] font-mono font-bold text-[var(--vscode-accent)] bg-[var(--vscode-accent)]/10 hover:bg-[var(--vscode-accent)] hover:text-black rounded border border-[var(--vscode-accent)]/30 mr-1.5 transition-all"
-              title="Toggle Cyber Overclock Mode"
-            >
-              <span>⚡ TURBO</span>
-            </button>
-
             {/* Toggle Primary Sidebar (Explorer/Search) */}
             <button
               onClick={() => {

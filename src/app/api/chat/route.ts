@@ -1,73 +1,126 @@
-import { generateText, embed } from 'ai';
-import { google } from '@ai-sdk/google';
-import { Pinecone } from '@pinecone-database/pinecone';
+import { generateText, embed } from "ai";
+import { google } from "@ai-sdk/google";
+import { Pinecone } from "@pinecone-database/pinecone";
+import { personalInfo, experiences, projects, skillGroups } from "@/app/data/portfolio";
 
-export const dynamic = 'force-static';
+export const dynamic = "force-dynamic";
 
-// 1. Initialize Pinecone Client
-// Ensure you have PINECONE_API_KEY and PINECONE_INDEX_NAME in your .env.local
-const pinecone = new Pinecone({
-  apiKey: process.env.PINECONE_API_KEY || '',
-});
+type IncomingMessage = {
+  role?: string;
+  content?: string;
+};
 
-// 2. RETRIEVAL FUNCTION (The real 'R' in RAG)
+type SafeMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+function getPortfolioSummary(): string {
+  const topProjects = projects
+    .slice(0, 6)
+    .map((p) => `- ${p.title}: ${p.description}`)
+    .join("\n");
+  const expSummary = experiences
+    .map((e) => `- ${e.title} @ ${e.company} (${e.startDate}${e.endDate ? ` - ${e.endDate}` : " - Present"})`)
+    .join("\n");
+  const skillsSummary = skillGroups
+    .map((g) => `- ${g.name}: ${g.skills.map((s) => s.name).join(", ")}`)
+    .join("\n");
+
+  return [
+    `Name: ${personalInfo.name}`,
+    `Title: ${personalInfo.title}`,
+    `Bio: ${personalInfo.bio}`,
+    `Email: ${personalInfo.email} | GitHub: ${personalInfo.github} | LinkedIn: ${personalInfo.linkedin}`,
+    `Experience:\n${expSummary}`,
+    `Featured Projects:\n${topProjects}`,
+    `Skills:\n${skillsSummary}`,
+  ].join("\n\n");
+}
+
+function normalizeMessages(raw: unknown): SafeMessage[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((m): SafeMessage | null => {
+      const msg = m as IncomingMessage;
+      const content = typeof msg?.content === "string" ? msg.content.trim() : "";
+      if (!content) return null;
+      if (msg.role === "user") return { role: "user", content };
+      if (msg.role === "assistant" || msg.role === "bot") {
+        return { role: "assistant", content };
+      }
+      return null;
+    })
+    .filter((m): m is SafeMessage => m !== null);
+}
+
 async function retrieveContext(query: string): Promise<string> {
+  if (!process.env.PINECONE_API_KEY || !process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    return "";
+  }
   try {
-    // a) Create an embedding for the user's query
     const { embedding } = await embed({
-      model: google.textEmbeddingModel('text-embedding-004'),
+      model: google.textEmbeddingModel("text-embedding-004"),
       value: query,
     });
 
-    // b) Query the Pinecone Vector Database
-    const index = pinecone.index(process.env.PINECONE_INDEX_NAME || 'portfolio-index');
+    const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
+    const index = pinecone.index(process.env.PINECONE_INDEX_NAME || "portfolio-index");
     const queryResponse = await index.query({
       vector: embedding,
       topK: 5,
       includeMetadata: true,
     });
 
-    // c) Extract the text from the metadata of the matched vectors
     const matches = queryResponse.matches
       .map((match) => (match.metadata as { text?: string })?.text)
-      .filter((text): text is string => !!text);
+      .filter((text): text is string => Boolean(text));
 
-    return matches.length > 0 ? matches.join("\n- ") : "No specific context found.";
+    return matches.join("\n- ");
   } catch (error) {
     console.error("Pinecone Retrieval Error:", error);
-    return "Context retrieval failed.";
+    return "";
   }
 }
 
 export async function POST(req: Request) {
   try {
-    // Extract the messages and the selected model from the request body
-    const { messages, model = 'gemini-1.5-flash' } = await req.json();
+    const body = await req.json();
+    const messages = normalizeMessages(body?.messages);
 
-    // Get the latest message from the user to use as our search query
-    const lastUserMessage = messages[messages.length - 1];
+    if (messages.length === 0) {
+      return Response.json(
+        { content: "Ask me anything about Sajid's experience, projects, or skills." },
+        { status: 400 }
+      );
+    }
 
-    // 3. RETRIEVE CONTEXT
-    const context = await retrieveContext(lastUserMessage.content);
+    const lastUserMessage = [...messages].reverse().find((m) => m.role === "user");
+    const query = lastUserMessage?.content ?? "";
+    const retrieved = await retrieveContext(query);
+    const portfolioSummary = getPortfolioSummary();
 
-    // 4. AUGMENT & GENERATE (The 'A' and 'G' in RAG)
     const result = await generateText({
-      model: google(model),
-      system: `You are a helpful AI assistant integrated into Sajid Islam's VS Code-themed developer portfolio.
-      Use the following retrieved context to answer the user's query accurately. 
-      If the answer is not contained in the context, you may use your general knowledge, but always prioritize the context provided below.
-      Keep your answers concise, professional, and matching a developer/hacker persona.
+      model: google("gemini-2.5-flash"),
+      system: `You are a concise, helpful assistant embedded in Sajid Islam's VS Code-themed portfolio.
+Answer clearly and accurately using the portfolio data and retrieved context below. Do not invent facts.
+Keep replies brief and direct (plain prose, no hype, no model self-references).
 
-      === RETRIEVED CONTEXT ===
-      - ${context}
-      =========================`,
+=== PORTFOLIO DATA ===
+${portfolioSummary}
+
+${retrieved ? `=== RETRIEVED CONTEXT ===\n- ${retrieved}\n` : ""}`,
       messages,
     });
 
-    // Return the JSON response with the content to the frontend client
     return Response.json({ content: result.text });
   } catch (error) {
     console.error("Chat API Error:", error);
-    return new Response("Internal Server Error", { status: 500 });
+    return Response.json(
+      {
+        content: `I couldn't reach the assistant service just now. Here's a quick summary: ${personalInfo.name} is a ${personalInfo.title} specializing in SQL, Python, Power BI, Tableau, and e-commerce analytics. You can reach him at ${personalInfo.email}.`,
+      },
+      { status: 200 }
+    );
   }
 }

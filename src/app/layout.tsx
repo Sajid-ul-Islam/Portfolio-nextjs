@@ -46,27 +46,13 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://sajid-ul-islam.vercel.app/#person",
       "name": "Sajid Islam",
-      "jobTitle": "Co-Founder @ CybrCraft | Forward Deployed Engineer & Solutions Architect",
+      "jobTitle": "Data & Business Intelligence (BI) Analyst",
       "url": "https://sajid-ul-islam.vercel.app",
       "sameAs": [
         "https://www.linkedin.com/in/sajidislamchowdhury/",
         "https://github.com/Sajid-ul-Islam",
-        "https://cybrcraft.com/",
         "https://huggingface.co/Sajid-ul-Islam"
-      ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "CybrCraft",
-        "url": "https://cybrcraft.com/"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://cybrcraft.com/#organization",
-      "name": "CybrCraft",
-      "url": "https://cybrcraft.com/",
-      "logo": "https://cybrcraft.com/favicon.ico",
-      "description": "Software Solutions, Custom Web Apps, E-Commerce, LMS, and Business Automation Engineering."
+      ]
     },
     {
       "@type": "WebSite",

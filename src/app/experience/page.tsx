@@ -52,12 +52,9 @@ function ExperienceItem({ experience, index }: { experience: (typeof experiences
 
       {/* Card */}
       <div className={cn(
-        "glass-panel border border-[var(--vscode-border)] p-6 rounded-2xl relative overflow-hidden transition-all duration-300 hover:bg-white/[0.03] hover:shadow-xl",
-        experience.current ? "border-[var(--vscode-accent)]/40 shadow-lg shadow-[var(--vscode-accent)]/10" : ""
+        "glass-panel border border-[var(--vscode-border)] p-6 rounded-xl relative overflow-hidden transition-[border-color,background-color] duration-200 hover:bg-white/[0.03]",
+        experience.current ? "border-l-2 border-l-[var(--vscode-accent)]" : ""
       )}>
-        {/* Glow accent */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--vscode-accent)]/5 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity pointer-events-none" />
-
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4 mb-4">
           <div className="flex gap-4 items-start">
             {experience.logo && (
@@ -109,8 +106,8 @@ function ExperienceItem({ experience, index }: { experience: (typeof experiences
             </div>
           </div>
           {experience.current ? (
-            <Badge variant="success" className="animate-pulse-glow">
-              <span className="flex items-center gap-1 font-mono text-[9px] font-bold">
+            <Badge variant="success">
+              <span className="flex items-center gap-1.5 font-mono text-[10px] font-medium">
                 <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
                 Current Role
               </span>
@@ -194,7 +191,7 @@ export default function ExperiencePage() {
               <LuTrendingUp size={16} />
             </div>
             <div className="font-mono">
-              <span className="text-vscode-base font-extrabold text-[var(--vscode-text-primary)]">{totalYears}+</span>
+              <span className="text-vscode-base font-bold tabular-nums text-[var(--vscode-text-primary)]">{totalYears}+</span>
               <span className="text-[10px] text-[var(--vscode-text-secondary)] ml-2 uppercase tracking-wider">Years Experience</span>
             </div>
           </div>
@@ -208,9 +205,9 @@ export default function ExperiencePage() {
             </div>
           </div>
           {currentRoles.length > 0 && (
-            <div className="flex items-center gap-3 px-4 py-3 bg-[var(--vscode-accent)]/5 border border-[var(--vscode-accent)]/20 rounded-2xl shadow-sm">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full availability-pulse" />
-              <span className="text-[10px] text-[var(--vscode-accent)] uppercase font-mono tracking-wider font-extrabold">
+            <div className="flex items-center gap-3 px-4 py-3 glass-panel border border-[var(--vscode-border)] rounded-xl">
+              <span className="w-2 h-2 bg-emerald-400 rounded-full" />
+              <span className="text-[10px] text-[var(--vscode-text-primary)] uppercase font-mono tracking-wider font-semibold tabular-nums">
                 {currentRoles.length} Active Role{currentRoles.length > 1 ? "s" : ""}
               </span>
             </div>

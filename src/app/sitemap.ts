@@ -17,8 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const projectPages = [
-    "cybrcraft",
-    "deakho-tv",
+      "deakho-tv",
     "desco-telegram-bot",
     "woocom-telegram-bot",
     "woocom-whatsapp-bot",

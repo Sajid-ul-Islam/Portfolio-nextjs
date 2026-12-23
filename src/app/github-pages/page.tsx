@@ -27,12 +27,6 @@ export const PRESET_SITES = [
     desc: "Omnichannel E-Commerce",
   },
   {
-    id: "cybrcraft",
-    name: "CybrCraft",
-    url: "https://cybrcraft.com/",
-    desc: "Official Software Company",
-  },
-  {
     id: "deakho",
     name: "Deakho TV",
     url: "https://deakho.vercel.app/",

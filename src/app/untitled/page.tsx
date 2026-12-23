@@ -22,13 +22,13 @@ export default function UntitledPage() {
         />
         <div className="flex items-center gap-3">
           {isSaved && (
-            <span className="text-[#a3e635] text-vscode-xs font-mono font-bold animate-pulse-glow">
-              [SESSION_SAVED]
+            <span className="text-[var(--vscode-accent)] text-vscode-xs font-mono font-medium">
+              Saved
             </span>
           )}
           <Button
             onClick={handleSave}
-            className="bg-[var(--vscode-accent)] hover:opacity-90 text-white font-mono text-xs font-bold px-4 py-1.5 h-auto rounded-lg"
+            className="bg-[var(--vscode-accent)] hover:opacity-90 text-[#0d1117] font-mono text-xs font-semibold px-4 py-1.5 h-auto rounded-md"
           >
             Save Draft
           </Button>

@@ -34,8 +34,12 @@ const itemVariants = {
 };
 
 export default function ContactClient() {
-  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-  const captchaEnabled = Boolean(turnstileSiteKey);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
+  const captchaEnabled = Boolean(
+    turnstileSiteKey &&
+      !turnstileSiteKey.toLowerCase().includes("your_") &&
+      !turnstileSiteKey.toLowerCase().includes("placeholder")
+  );
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",

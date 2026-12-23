@@ -55,10 +55,10 @@ const baseItems: SearchItem[] = [
   {
     id: "project-estimator",
     title: "Project Scope & Architecture Estimator",
-    subtitle: "Tool · CybrCraft",
+    subtitle: "Tool",
     href: "/estimator",
     type: "page",
-    keywords: ["estimate", "calculator", "quote", "cybrcraft", "pricing", "scope", "timeline"],
+    keywords: ["estimate", "calculator", "quote", "pricing", "scope", "timeline"],
   },
 ];
 

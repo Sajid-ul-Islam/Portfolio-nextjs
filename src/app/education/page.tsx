@@ -41,10 +41,7 @@ function EducationItem({ item }: { item: (typeof education)[number] }) {
       </span>
 
       {/* Card */}
-      <div className="glass-panel border border-[var(--vscode-border)] bg-white/[0.01] rounded-2xl p-5 hover:bg-white/[0.03] hover:shadow-xl hover:border-[var(--vscode-accent)]/30 transition-all duration-300 relative overflow-hidden">
-        {/* Glow accent */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--vscode-accent)]/5 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity pointer-events-none" />
-
+      <div className="glass-panel border border-[var(--vscode-border)] bg-[var(--vscode-card-bg)] rounded-xl p-5 hover:bg-white/[0.03] hover:border-white/20 transition-[border-color,background-color] duration-200 relative overflow-hidden">
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4 mb-3">
           <div className="flex gap-4 items-start">
             {item.logo && (

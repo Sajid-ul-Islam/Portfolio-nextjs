@@ -407,15 +407,9 @@ function VSCodeShellContent({ children }: VSCodeShellProps) {
       </footer>
 
       {showAIChat && (
-          <div className="fixed bottom-12 md:bottom-28 right-6 md:right-12 z-[2000] animate-in slide-in-from-bottom-8 zoom-in-95 duration-500 ease-out">
-              <div className="relative group/float">
-                {/* Floating Shadow Glow */}
-                <div className="absolute inset-0 bg-[#a3e635]/10 rounded-2xl blur-3xl opacity-30 group-hover/float:opacity-50 transition-opacity duration-1000"></div>
-                <ErrorBoundary fallbackMessage="AI Neural Link disconnected. Verify environment API keys.">
-                    <AIChat onClose={() => { setShowAIChat(false); setUnreadAIChat(0); }} />
-                  </ErrorBoundary>
-              </div>
-          </div>
+        <ErrorBoundary fallbackMessage="Unable to load Portfolio Assistant.">
+          <AIChat onClose={() => { setShowAIChat(false); setUnreadAIChat(0); }} />
+        </ErrorBoundary>
       )}
       <AIChatTrigger isOpen={showAIChat} onClick={() => { setShowAIChat(true); setUnreadAIChat(0); }} />
       <IntroAnimation />

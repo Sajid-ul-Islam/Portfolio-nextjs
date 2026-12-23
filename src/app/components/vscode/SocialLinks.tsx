@@ -35,7 +35,6 @@ const iconMap: Record<string, LucideIcon | React.ComponentType<{ size?: number; 
   "file-text": LuFileText,
   resume: LuFileText,
   globe: LuGlobe,
-  cybrcraft: LuGlobe,
 };
 
 type SocialLinksProps = {

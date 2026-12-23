@@ -61,9 +61,10 @@ export default function Breadcrumbs() {
       {segments.map((segment, index) => {
         const href = `/${segments.slice(0, index + 1).join("/")}`;
         const isLast = index === segments.length - 1;
-        const label = segment.charAt(0).toUpperCase() + segment.slice(1);
+        const cleanSegment = segment.replace(/\.json$/i, "");
+        const label = cleanSegment.charAt(0).toUpperCase() + cleanSegment.slice(1);
         const ext = getExtension(href);
-        const filename = `${label}.${ext}`;
+        const filename = isLast && segment.toLowerCase() === "settings.json" ? "settings.mjs" : `${label}.${ext}`;
 
         return (
           <div key={href} className="flex items-center gap-1">

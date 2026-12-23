@@ -3,24 +3,17 @@
 import { useState, useRef, useEffect } from "react";
 import React from "react";
 import {
-  LuBot,
-  LuSparkles,
-  LuZap,
-  LuTerminal,
-  LuCpu,
-  LuChevronDown,
-  LuChevronUp,
-  LuTrash2,
-  LuMinus,
-  LuX,
-  LuSend,
-  LuCopy,
+  LuArrowRight,
   LuCheck,
-  LuActivity,
-  LuShieldCheck,
+  LuChevronDown,
+  LuChevronRight,
+  LuCopy,
+  LuMove,
+  LuPanelRight,
+  LuPlus,
+  LuX,
 } from "react-icons/lu";
 import { getLocalIntel } from "../../lib/intelEngine";
-import { useIconTheme } from "../../lib/iconContext";
 import { cn } from "@/lib/cn";
 import { soundFx } from "@/app/lib/soundFx";
 
@@ -32,50 +25,195 @@ type ChatMessage = {
   timestamp?: string;
 };
 
-type ModelOption = "gemini-3.6-flash" | "gemini-1.5-pro" | "claude-3-5-sonnet";
 type ToolingMode = "portfolio" | "website" | "combined";
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
-    id: "sys-1",
-    role: "system",
-    content: "CYBR_NEURAL_COMMAND_CORE_v2099 // RAG_VECTOR_DB_CONNECTED",
-  },
-  {
     id: "bot-1",
     role: "bot",
     content:
-      "Greetings! I am the CybrCraft Neural Co-Pilot. I am trained on Sajid's operational systems, full-stack architecture, e-commerce engines, and AI agent pipelines. How may I assist your mission today?",
-    thoughts: [
-      "Initializing CybrCraft Quantum Agent Core...",
-      "Loaded 24 production projects into Pinecone vector memory.",
-      "Synthesizing LangGraph multi-agent reasoning threads...",
-      "Agent status: OPTIMAL // ALL CIRCUITS NOMINAL.",
-    ],
-    timestamp: "NOW",
+      "Ask anything about Sajid's experience, projects, or tech stack.",
+    timestamp: "now",
   },
 ];
 
 const QUICK_PROMPTS = [
-  { label: "🧬 CybrCraft Architecture", prompt: "Explain CybrCraft software company architecture, services, and live production deliveries." },
-  { label: "⚡ Quantum Estimator", prompt: "How can I estimate and hire Sajid for a full-stack Next.js or AI engineering project?" },
-  { label: "🤖 Agentic RAG Pipeline", prompt: "Detail the Agentic RAG Pipeline, multi-hop reasoning, and self-correction mechanics built by Sajid." },
-  { label: "📊 Deen Commerce Telemetry", prompt: "Summarize Sajid's operational analytics and telemetry achievements at Deen Commerce & Daraz." },
-  { label: "📬 Direct Comm Channel", prompt: "Provide Sajid's direct communication coordinates, email, and WhatsApp." },
+  { label: "About Sajid", prompt: "Who is Sajid Islam and what is his background?" },
+  { label: "Agentic RAG Pipeline", prompt: "Detail the Agentic RAG Pipeline built by Sajid." },
+  { label: "Tech Stack", prompt: "What are Sajid's primary technical skills and tools?" },
+  { label: "Contact", prompt: "How can I contact Sajid Islam?" },
 ];
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="px-1.5 py-0.5 rounded bg-white/[0.08] text-[var(--vscode-text-primary)] font-mono text-[11px]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
 export default function AIChat({ onClose }: { onClose: () => void }) {
-  const { iconTheme } = useIconTheme();
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const [model, setModel] = useState<ModelOption>("gemini-3.6-flash");
   const [toolingMode, setToolingMode] = useState<ToolingMode>("portfolio");
-  const [showModelSelect, setShowModelSelect] = useState(false);
+  const [showPrompts, setShowPrompts] = useState(false);
   const [expandedThoughts, setExpandedThoughts] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [siteSnapshot, setSiteSnapshot] = useState<string>("");
+  const [isDocked, setIsDocked] = useState(true);
+  const [panelWidth, setPanelWidth] = useState(400);
+  const [floatPos, setFloatPos] = useState({ x: 0, y: 56 });
+  const [floatSize, setFloatSize] = useState({ width: 420, height: 600 });
+  const [isMobileView, setIsMobileView] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{
+    type: "move" | "resize-left" | "resize-se";
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    origW: number;
+    origH: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobileView(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  useEffect(() => {
+    const onPointerMove = (e: PointerEvent) => {
+      const state = dragStateRef.current;
+      if (!state) return;
+
+      const dx = e.clientX - state.startX;
+      const dy = e.clientY - state.startY;
+
+      if (state.type === "move") {
+        const maxX = Math.max(0, window.innerWidth - state.origW);
+        const maxY = Math.max(0, window.innerHeight - 60);
+        setFloatPos({
+          x: Math.min(Math.max(0, state.origX + dx), maxX),
+          y: Math.min(Math.max(0, state.origY + dy), maxY),
+        });
+      } else if (state.type === "resize-left") {
+        const maxW = Math.min(780, Math.floor(window.innerWidth * 0.75));
+        const nextW = Math.min(Math.max(300, state.origW - dx), maxW);
+        setPanelWidth(nextW);
+      } else if (state.type === "resize-se") {
+        const maxW = Math.min(780, window.innerWidth - state.origX);
+        const maxH = window.innerHeight - state.origY - 12;
+        setFloatSize({
+          width: Math.min(Math.max(320, state.origW + dx), maxW),
+          height: Math.min(Math.max(360, state.origH + dy), maxH),
+        });
+      }
+    };
+
+    const onPointerUp = () => {
+      dragStateRef.current = null;
+      document.body.style.userSelect = "";
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
+  }, []);
+
+  const toggleDockMode = () => {
+    soundFx.playClick();
+    if (isDocked) {
+      const w = Math.min(Math.max(380, panelWidth), window.innerWidth - 32);
+      const h = Math.min(620, window.innerHeight - 100);
+      setFloatSize({ width: w, height: h });
+      setFloatPos({
+        x: Math.max(16, window.innerWidth - w - 24),
+        y: Math.max(48, Math.floor((window.innerHeight - h) / 2)),
+      });
+      setIsDocked(false);
+    } else {
+      setIsDocked(true);
+    }
+  };
+
+  const handleHeaderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isMobileView || (e.target as HTMLElement).closest("button")) return;
+
+    if (isDocked) {
+      // Detach into floating mode on drag
+      const rect = e.currentTarget.parentElement?.getBoundingClientRect();
+      const w = rect ? rect.width : panelWidth;
+      const h = Math.min(620, window.innerHeight - 100);
+      const x = rect ? rect.left : window.innerWidth - w;
+      const y = rect ? rect.top : 48;
+      setFloatSize({ width: w, height: h });
+      setFloatPos({ x, y });
+      setIsDocked(false);
+      dragStateRef.current = {
+        type: "move",
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: x,
+        origY: y,
+        origW: w,
+        origH: h,
+      };
+    } else {
+      dragStateRef.current = {
+        type: "move",
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: floatPos.x,
+        origY: floatPos.y,
+        origW: floatSize.width,
+        origH: floatSize.height,
+      };
+    }
+    document.body.style.userSelect = "none";
+  };
+
+  const handleResizeLeftDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dragStateRef.current = {
+      type: "resize-left",
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: 0,
+      origY: 0,
+      origW: panelWidth,
+      origH: 0,
+    };
+    document.body.style.userSelect = "none";
+  };
+
+  const handleResizeSeDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dragStateRef.current = {
+      type: "resize-se",
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: floatPos.x,
+      origY: floatPos.y,
+      origW: floatSize.width,
+      origH: floatSize.height,
+    };
+    document.body.style.userSelect = "none";
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -83,10 +221,12 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
     }
   }, [messages, isTyping]);
 
-  // Close on Escape for keyboard accessibility (the floating chat has no dialog trap)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        setShowPrompts(false);
+        onClose();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -101,20 +241,20 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
     soundFx.playClick();
     navigator.clipboard.writeText(text);
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
+    setTimeout(() => setCopiedId(null), 1800);
   };
 
   const handleClear = () => {
     soundFx.playClick();
     setMessages(INITIAL_MESSAGES);
+    setShowPrompts(false);
   };
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isTyping) return;
+  const submitMessage = async (rawText: string) => {
+    const userText = rawText.trim();
+    if (!userText || isTyping) return;
 
     soundFx.playCommandPing();
-    const userText = input.trim();
     const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -125,13 +265,13 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
 
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
+    setShowPrompts(false);
     setIsTyping(true);
 
     const thoughts = [
-      `Analyzing prompt: "${userText.slice(0, 30)}..."`,
-      "Searching vector index & portfolio knowledge base...",
-      "Evaluating metrics, GitHub repos, and project history...",
-      "Synthesizing response with CybrCraft Neural Reasoning...",
+      `Parsed prompt: "${userText.slice(0, 48)}${userText.length > 48 ? "..." : ""}"`,
+      `Source: ${toolingMode}`,
+      "Retrieved matching portfolio context.",
     ];
 
     const localMatch = getLocalIntel(userText);
@@ -149,7 +289,7 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
           },
         ]);
         setIsTyping(false);
-      }, 700);
+      }, 450);
       return;
     }
 
@@ -171,15 +311,22 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: messages.concat(userMsg).map((m) => ({ role: m.role, content: m.content })),
-          model: model.includes("pro") ? "gemini-1.5-pro" : "gemini-1.5-flash",
+          messages: messages
+            .concat(userMsg)
+            .filter((m) => m.role === "user" || m.role === "bot")
+            .map((m) => ({
+              role: m.role === "bot" ? "assistant" : "user",
+              content: m.content,
+            })),
           siteContext: promptContext,
           sourceMode: toolingMode,
         }),
       });
 
       const data = await response.json();
-      const botContent = data.content || "I have analyzed your request. Let me know if you need deeper details on Sajid's experience or projects!";
+      const botContent =
+        data.content ||
+        "Let me know if you need more details on Sajid's experience, projects, or skills.";
 
       setMessages((prev) => [
         ...prev,
@@ -197,7 +344,7 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
         {
           id: `sys-err-${Date.now()}`,
           role: "system",
-          content: "[AGENT ERROR]: Network Timeout. Re-establishing connection...",
+          content: "Network error. Please try again.",
         },
       ]);
     } finally {
@@ -205,325 +352,265 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const quickPrompts = [
-    { label: "⚡ About Sajid", prompt: "Who is Sajid Islam and what is his background?" },
-    { label: "⚡ DESCO Bot", prompt: "Tell me about the DESCO Telegram Assistant project." },
-    { label: "⚡ Tech Stack", prompt: "What are Sajid's primary technical skills & tools?" },
-    { label: "⚡ Contact", prompt: "How can I contact Sajid Islam?" },
-  ];
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitMessage(input);
+  };
+
+  const containerStyle: React.CSSProperties | undefined = isMobileView
+    ? undefined
+    : isDocked
+    ? {
+        top: "var(--vscode-titlebar-height, 38px)",
+        bottom: "var(--vscode-statusbar-height, 24px)",
+        right: 0,
+        width: `${panelWidth}px`,
+      }
+    : {
+        left: `${floatPos.x}px`,
+        top: `${floatPos.y}px`,
+        width: `${floatSize.width}px`,
+        height: `${floatSize.height}px`,
+      };
 
   return (
-    <div className="w-[calc(100vw-2rem)] sm:w-[420px] md:w-[460px] h-[calc(100dvh-6rem)] sm:h-[650px] max-h-[650px] glass-panel border border-[var(--vscode-border)] shadow-[0_20px_60px_rgba(0,0,0,0.8)] rounded-2xl flex flex-col font-sans text-vscode-xs overflow-hidden relative bg-[var(--vscode-sideBar-background)]/95 backdrop-blur-2xl transition-all duration-300">
-      {/* Top Cyber Glow Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[var(--vscode-accent)] via-[#38bdf8] to-[#a855f7] opacity-80" />
+    <div
+      style={containerStyle}
+      className={cn(
+        "flex flex-col font-sans overflow-hidden bg-[var(--vscode-editor-background)]",
+        isMobileView
+          ? "w-full h-[85dvh] rounded-t-xl border border-[var(--vscode-border)] relative"
+          : isDocked
+          ? "fixed z-[2000] border-l border-[var(--vscode-border)] shadow-[-8px_0_32px_rgba(0,0,0,0.4)]"
+          : "fixed z-[2000] rounded-xl border border-[var(--vscode-border)] shadow-2xl shadow-black/70"
+      )}
+    >
+      {/* Docked Left-Edge Resize Handle */}
+      {!isMobileView && isDocked && (
+        <div
+          onPointerDown={handleResizeLeftDown}
+          title="Drag to resize width"
+          className="absolute left-0 top-0 bottom-0 w-1.5 -translate-x-1/2 cursor-col-resize z-40 hover:bg-[var(--vscode-focusBorder)]/60 transition-colors"
+        />
+      )}
 
-      {/* Agent Header */}
-      <div className="px-4 py-3.5 bg-[var(--vscode-sideBar-background)] border-b border-[var(--vscode-border)] flex justify-between items-center relative z-10 backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="relative flex items-center justify-center">
-            <div className="absolute inset-0 bg-[var(--vscode-accent)]/20 animate-ping rounded-full [animation-duration:2500ms]" />
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--vscode-accent)]/20 via-[var(--vscode-sideBar-background)] to-[#38bdf8]/20 border border-[var(--vscode-accent)]/40 flex items-center justify-center shadow-lg">
-              <LuCpu size={18} className="text-[var(--vscode-accent)] animate-pulse" />
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[var(--vscode-accent)] rounded-full border-2 border-[var(--vscode-sideBar-background)] shadow-[0_0_8px_var(--vscode-accent)]" />
-          </div>
-
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--vscode-accent)] tracking-wider font-extrabold text-[11px] font-mono uppercase">
-                Antigravity Agent
-              </span>
-              <span className="px-1.5 py-0.2 text-[8px] font-mono font-bold uppercase rounded bg-[var(--vscode-accent)]/10 text-[var(--vscode-accent)] border border-[var(--vscode-accent)]/20">
-                v3.6
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <LuShieldCheck size={10} className="text-[var(--vscode-accent)]" />
-              <span className="text-[9px] text-[var(--vscode-text-secondary)] font-mono tracking-wide">
-                RAG INTELLIGENCE ACTIVE
-              </span>
-            </div>
-          </div>
+      {/* Draggable IDE Header */}
+      <div
+        onPointerDown={handleHeaderPointerDown}
+        className={cn(
+          "h-10 px-3 border-b border-[var(--vscode-border)] bg-[var(--vscode-sideBar-background)] flex items-center justify-between flex-shrink-0 select-none",
+          !isMobileView && "cursor-grab active:cursor-grabbing"
+        )}
+        title={isMobileView ? undefined : "Drag header to move"}
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          {!isMobileView && (
+            <LuMove size={13} className="text-[var(--vscode-text-muted)] flex-shrink-0" />
+          )}
+          <span className="text-[12px] font-medium text-[var(--vscode-text-primary)] truncate">
+            Portfolio Assistant
+          </span>
         </div>
-
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 flex-shrink-0">
+          {!isMobileView && (
+            <button
+              onClick={toggleDockMode}
+              className={cn(
+                "p-1.5 rounded-md transition-colors",
+                isDocked
+                  ? "text-[var(--vscode-text-primary)] bg-white/[0.06] hover:bg-white/[0.1]"
+                  : "text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] hover:bg-white/[0.06]"
+              )}
+              title={isDocked ? "Detach to floating window" : "Dock full-height right"}
+              aria-label={isDocked ? "Float window" : "Dock right"}
+            >
+              <LuPanelRight size={14} />
+            </button>
+          )}
           <button
             onClick={handleClear}
-            className="text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-accent)] transition-colors p-1.5 rounded-lg hover:bg-[var(--vscode-accent)]/10"
-            title="Clear Chat History"
+            className="p-1.5 rounded-md text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] hover:bg-white/[0.06] transition-colors"
+            title="New chat"
+            aria-label="New chat"
           >
-            <LuTrash2 size={14} />
+            <LuPlus size={15} />
           </button>
           <button
             onClick={onClose}
-            className="text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] transition-colors p-1.5 rounded-lg hover:bg-[var(--vscode-accent)]/10"
-            title="Minimize"
-          >
-            <LuMinus size={15} />
-          </button>
-          <button
-            onClick={onClose}
-            className="text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] transition-colors hover:rotate-90 duration-300 p-1.5 rounded-lg hover:bg-[var(--vscode-accent)]/10"
-            title="Close Chat"
+            className="p-1.5 rounded-md text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] hover:bg-white/[0.06] transition-colors"
+            title="Close"
+            aria-label="Close assistant"
           >
             <LuX size={15} />
           </button>
         </div>
       </div>
 
-      {/* Model & Source Bar */}
-      <div className="px-4 py-2 border-b border-[var(--vscode-border)] flex items-center justify-between bg-[var(--vscode-sideBar-background)]/90 text-[9px] font-mono text-[var(--vscode-text-secondary)] relative z-10">
-        <div className="flex items-center gap-2">
-          <span className="text-[var(--vscode-text-muted)] font-bold uppercase">MODEL:</span>
-          <button
-            onClick={() => setShowModelSelect(!showModelSelect)}
-            className="flex items-center gap-1.5 text-[var(--vscode-accent)] hover:bg-[var(--vscode-accent)]/15 px-2 py-0.5 rounded-lg border border-[var(--vscode-accent)]/20 bg-[var(--vscode-accent)]/5 font-bold transition-all"
-          >
-            {model === "gemini-3.6-flash" ? (
-              <>
-                <LuZap size={10} className="text-yellow-400" />
-                <span>Gemini 3.6 Flash</span>
-              </>
-            ) : model === "gemini-1.5-pro" ? (
-              <>
-                <LuSparkles size={10} className="text-purple-400" />
-                <span>Gemini 1.5 Pro</span>
-              </>
-            ) : (
-              <>
-                <LuBot size={10} className="text-cyan-400" />
-                <span>Claude 3.5 Sonnet</span>
-              </>
-            )}
-            <LuChevronDown size={10} className={cn("transition-transform", showModelSelect && "rotate-180")} />
-          </button>
-        </div>
+      {/* Open Message Stream */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-5 custom-chat-scroll">
+        {messages.map((m) => {
+          if (m.role === "system") {
+            return (
+              <div
+                key={m.id}
+                className="text-[11px] font-mono text-[var(--vscode-text-secondary)] py-1"
+              >
+                {m.content}
+              </div>
+            );
+          }
 
-        {/* Source Mode Pills */}
-        <div className="flex items-center gap-1">
-          <span className="text-[var(--vscode-text-muted)] font-bold uppercase mr-1">RAG:</span>
-          <button
-            onClick={() => setToolingMode("portfolio")}
-            className={cn(
-              "px-2 py-0.5 rounded-md text-[8px] font-bold border transition-all",
-              toolingMode === "portfolio"
-                ? "bg-[var(--vscode-accent)]/20 text-[var(--vscode-accent)] border-[var(--vscode-accent)]/40"
-                : "bg-[var(--vscode-card-bg)] text-[var(--vscode-text-secondary)] border-transparent hover:text-[var(--vscode-text-primary)]"
-            )}
-          >
-            PORTFOLIO
-          </button>
-          <button
-            onClick={() => setToolingMode("website")}
-            className={cn(
-              "px-2 py-0.5 rounded-md text-[8px] font-bold border transition-all",
-              toolingMode === "website"
-                ? "bg-[var(--vscode-accent)]/20 text-[var(--vscode-accent)] border-[var(--vscode-accent)]/40"
-                : "bg-[var(--vscode-card-bg)] text-[var(--vscode-text-secondary)] border-transparent hover:text-[var(--vscode-text-primary)]"
-            )}
-          >
-            WEB
-          </button>
-        </div>
-
-        {/* Model Select Dropdown */}
-        {showModelSelect && (
-          <div className="absolute top-[36px] left-4 glass-panel border border-[var(--vscode-border)] shadow-2xl z-30 w-60 overflow-hidden rounded-xl bg-[var(--vscode-sideBar-background)]">
-            <button
-              onClick={() => {
-                setModel("gemini-3.6-flash");
-                setShowModelSelect(false);
-              }}
-              className={cn(
-                "w-full text-left p-3 hover:bg-[var(--vscode-accent)]/10 flex flex-col gap-0.5 transition-colors",
-                model === "gemini-3.6-flash" && "bg-[var(--vscode-accent)]/10"
-              )}
-            >
-              <div className="flex items-center gap-1.5 text-yellow-400 font-bold">
-                <LuZap size={11} />
-                <span>Gemini 3.6 Flash (High)</span>
-              </div>
-              <span className="text-[8px] text-[var(--vscode-text-secondary)]">OPTIMIZED AGENTIC REASONING // FAST</span>
-            </button>
-            <button
-              onClick={() => {
-                setModel("gemini-1.5-pro");
-                setShowModelSelect(false);
-              }}
-              className={cn(
-                "w-full text-left p-3 hover:bg-[var(--vscode-accent)]/10 flex flex-col gap-0.5 border-t border-[var(--vscode-border)] transition-colors",
-                model === "gemini-1.5-pro" && "bg-[var(--vscode-accent)]/10"
-              )}
-            >
-              <div className="flex items-center gap-1.5 text-purple-400 font-bold">
-                <LuSparkles size={11} />
-                <span>Gemini 1.5 Pro</span>
-              </div>
-              <span className="text-[8px] text-[var(--vscode-text-secondary)]">DEEP REASONING & MULTI-STEP RAG</span>
-            </button>
-            <button
-              onClick={() => {
-                setModel("claude-3-5-sonnet");
-                setShowModelSelect(false);
-              }}
-              className={cn(
-                "w-full text-left p-3 hover:bg-[var(--vscode-accent)]/10 flex flex-col gap-0.5 border-t border-[var(--vscode-border)] transition-colors",
-                model === "claude-3-5-sonnet" && "bg-[var(--vscode-accent)]/10"
-              )}
-            >
-              <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
-                {React.createElement(iconTheme.icons.chat, { size: 11, className: "text-cyan-400" })}
-                <span>Claude 3.5 Sonnet</span>
-              </div>
-              <span className="text-[8px] text-[var(--vscode-text-secondary)]">EXPERT CODE & NATURAL DIALOG</span>
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Messages Scroll Area */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 custom-chat-scroll relative z-10">
-        {messages.map((m) => (
-          <div
-            key={m.id}
-            className={`flex ${
-              m.role === "user" ? "justify-end" : "justify-start"
-            } animate-in fade-in slide-in-from-bottom-2 duration-300`}
-          >
-            {m.role === "system" ? (
-              <div className="w-full text-center py-1.5 px-3 rounded-lg bg-[var(--vscode-card-bg)] border border-[var(--vscode-border)] text-[9px] font-mono text-[var(--vscode-text-secondary)] uppercase tracking-widest flex items-center justify-center gap-2">
-                <LuTerminal size={11} className="text-[var(--vscode-accent)]" />
-                <span>{m.content}</span>
-              </div>
-            ) : m.role === "user" ? (
-              <div className="max-w-[85%] p-3.5 rounded-2xl rounded-tr-none bg-[var(--vscode-accent)] text-black font-semibold text-vscode-sm shadow-lg shadow-[var(--vscode-accent)]/10 relative">
-                <div className="text-[8px] font-mono font-bold uppercase tracking-wider text-black/60 mb-1 flex items-center justify-between">
-                  <span>YOU</span>
-                  {m.timestamp && <span>{m.timestamp}</span>}
+          if (m.role === "user") {
+            return (
+              <div key={m.id} className="flex justify-end">
+                <div className="max-w-[85%] rounded-lg bg-white/[0.07] border border-white/[0.08] px-3 py-2 text-[13px] leading-relaxed text-[var(--vscode-text-primary)] whitespace-pre-wrap">
+                  {m.content}
                 </div>
-                <div className="whitespace-pre-wrap leading-relaxed">{m.content}</div>
               </div>
-            ) : (
-              <div className="max-w-[90%] p-4 rounded-2xl rounded-tl-none bg-[var(--vscode-card-bg)] border border-[var(--vscode-border)] text-[var(--vscode-text-primary)] text-vscode-sm shadow-xl relative group/card">
-                {/* Agent Header Tag */}
-                <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-[var(--vscode-border)] font-mono text-[9px]">
-                  <div className="flex items-center gap-2">
-                    {React.createElement(iconTheme.icons.chat, { size: 12, className: "text-[var(--vscode-accent)]" })}
-                    <span className="font-bold uppercase text-[var(--vscode-accent)] tracking-wider">
-                      ANTIGRAVITY AGENT
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {m.timestamp && <span className="text-[var(--vscode-text-muted)]">{m.timestamp}</span>}
-                    <button
-                      onClick={() => handleCopy(m.content, m.id)}
-                      className="text-[var(--vscode-text-muted)] hover:text-[var(--vscode-text-primary)] transition-colors p-1"
-                      title="Copy Response"
-                    >
-                      {copiedId === m.id ? (
-                        <LuCheck size={12} className="text-[var(--vscode-accent)]" />
-                      ) : (
-                        <LuCopy size={12} />
-                      )}
-                    </button>
-                  </div>
-                </div>
+            );
+          }
 
-                {/* Antigravity Thought Trace Box */}
-                {m.thoughts && m.thoughts.length > 0 && (
-                  <div className="mb-3 rounded-xl bg-[var(--vscode-sideBar-background)] border border-[var(--vscode-border)] overflow-hidden">
-                    <button
-                      onClick={() => toggleThoughts(m.id)}
-                      className="w-full flex items-center justify-between px-3 py-1.5 text-[9px] font-mono text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] bg-[var(--vscode-card-bg)] transition-colors"
-                    >
-                      <span className="flex items-center gap-1.5 text-[var(--vscode-accent)] font-bold">
-                        <LuActivity size={10} className="animate-pulse" />
-                        Thought trace ({m.thoughts.length} steps)
-                      </span>
-                      {expandedThoughts[m.id] ? <LuChevronUp size={10} /> : <LuChevronDown size={10} />}
-                    </button>
-                    {expandedThoughts[m.id] && (
-                      <div className="p-3 border-t border-[var(--vscode-border)] space-y-1.5 font-mono text-[9px] text-[var(--vscode-text-secondary)] bg-[var(--vscode-editor-background)]">
-                        {m.thoughts.map((step, idx) => (
-                          <div key={idx} className="flex items-start gap-2">
-                            <span className="text-[var(--vscode-accent)] font-bold">›</span>
-                            <span>{step}</span>
-                          </div>
-                        ))}
-                      </div>
+          return (
+            <div key={m.id} className="space-y-2 text-[13px] leading-relaxed text-[var(--vscode-text-body)]">
+              {/* Subtle collapsible thought line */}
+              {m.thoughts && m.thoughts.length > 0 && (
+                <div>
+                  <button
+                    onClick={() => toggleThoughts(m.id)}
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] transition-colors"
+                  >
+                    <span>Thought ({m.thoughts.length} steps)</span>
+                    {expandedThoughts[m.id] ? (
+                      <LuChevronDown size={12} />
+                    ) : (
+                      <LuChevronRight size={12} />
                     )}
-                  </div>
-                )}
+                  </button>
+                  {expandedThoughts[m.id] && (
+                    <div className="mt-1.5 pl-3 border-l border-white/10 space-y-1 text-[11px] font-mono text-[var(--vscode-text-secondary)]">
+                      {m.thoughts.map((step, idx) => (
+                        <div key={idx}>{step}</div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
-                {/* Message Body */}
-                <div className="whitespace-pre-wrap leading-relaxed font-sans">{m.content}</div>
+              {/* Open text reply — no heavy bubble */}
+              <div className="whitespace-pre-wrap text-[var(--vscode-text-primary)]">
+                {renderFormattedText(m.content)}
               </div>
-            )}
-          </div>
-        ))}
 
-        {/* Antigravity Thinking State */}
-        {isTyping && (
-          <div className="flex justify-start animate-in fade-in duration-300">
-            <div className="p-3.5 rounded-2xl rounded-tl-none bg-[var(--vscode-card-bg)] border border-[var(--vscode-accent)]/30 text-vscode-sm font-mono text-[var(--vscode-text-primary)] space-y-2 max-w-[85%]">
-              <div className="flex items-center gap-2 text-[10px] text-[var(--vscode-accent)] font-bold uppercase tracking-wider">
-                <LuCpu size={12} className="animate-spin text-[var(--vscode-accent)]" />
-                <span>Antigravity Agent Reasoning...</span>
-              </div>
-              <div className="flex items-center gap-1.5 pl-1">
-                <span className="w-1.5 h-1.5 bg-[var(--vscode-accent)] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                <span className="w-1.5 h-1.5 bg-[var(--vscode-accent)] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                <span className="w-1.5 h-1.5 bg-[var(--vscode-accent)] rounded-full animate-bounce" />
-                <span className="text-[9px] text-[var(--vscode-text-secondary)] italic ml-2">
-                  Querying vector embeddings & code syntax...
-                </span>
+              {/* Quiet footer actions */}
+              <div className="flex items-center gap-2.5 pt-0.5 text-[11px] text-[var(--vscode-text-muted)]">
+                <button
+                  onClick={() => handleCopy(m.content, m.id)}
+                  className="hover:text-[var(--vscode-text-primary)] transition-colors inline-flex items-center gap-1"
+                  title="Copy response"
+                >
+                  {copiedId === m.id ? <LuCheck size={12} className="text-[var(--vscode-accent)]" /> : <LuCopy size={12} />}
+                </button>
+                {m.timestamp && <span className="tabular-nums">{m.timestamp}</span>}
               </div>
             </div>
+          );
+        })}
+
+        {isTyping && (
+          <div className="text-[12px] text-[var(--vscode-text-secondary)] inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--vscode-accent)] animate-pulse" />
+            <span>Thinking...</span>
           </div>
         )}
       </div>
 
-      {/* Quick Prompts Bar */}
-      {!isTyping && messages.length < 6 && (
-        <div className="px-4 py-2 border-t border-[var(--vscode-border)] bg-[var(--vscode-sideBar-background)]/80 overflow-x-auto whitespace-nowrap scrollbar-none flex gap-1.5 relative z-10">
-          {QUICK_PROMPTS.map((s) => (
-            <button
-              key={s.label}
-              onClick={() => {
-                setInput(s.prompt);
-              }}
-              className="px-2.5 py-1 rounded-lg bg-[var(--vscode-card-bg)] hover:bg-[var(--vscode-accent)]/15 border border-[var(--vscode-border)] hover:border-[var(--vscode-accent)]/30 text-vscode-xs font-mono text-[var(--vscode-accent)] font-semibold transition-all flex-shrink-0"
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Bottom Composer Card (Antigravity / IDE style) */}
+      <div className="p-3 pt-2 flex-shrink-0 relative">
+        {/* Quick prompts popover */}
+        {showPrompts && (
+          <div className="absolute bottom-[calc(100%-2px)] left-3 right-3 mb-2 rounded-xl border border-white/10 bg-[var(--vscode-sideBar-background)] shadow-2xl p-1.5 z-30">
+            <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--vscode-text-muted)]">
+              Quick prompts
+            </div>
+            {QUICK_PROMPTS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => submitMessage(item.prompt)}
+                className="w-full text-left px-2.5 py-1.5 rounded-lg text-[12px] text-[var(--vscode-text-primary)] hover:bg-white/[0.06] transition-colors"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-      {/* Input Section */}
-      <div className="p-4 border-t border-[var(--vscode-border)] bg-[var(--vscode-sideBar-background)] relative z-10">
-        <form onSubmit={handleSend} className="relative">
-          <div className="flex items-center gap-2 bg-[var(--vscode-input-background)] border border-[var(--vscode-border)] rounded-2xl p-1.5 focus-within:border-[var(--vscode-accent)]/50 transition-all shadow-inner">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              disabled={isTyping}
-              placeholder={isTyping ? "Agent synthesizing answer..." : "Ask Antigravity Agent anything about Sajid..."}
-              className="flex-1 bg-transparent border-none px-3 py-2 text-[var(--vscode-text-primary)] outline-none placeholder:text-[var(--vscode-text-muted)] disabled:opacity-50 text-[12px] font-sans"
-              aria-label="Agent input query"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || isTyping}
-              className="w-9 h-9 flex items-center justify-center bg-[var(--vscode-accent)] hover:opacity-90 text-black font-bold disabled:opacity-30 rounded-xl transition-all active:scale-95 shadow-md flex-shrink-0"
-              title="Send to Agent"
-            >
-              <LuSend size={15} />
-            </button>
+        <form
+          onSubmit={handleSend}
+          className="rounded-xl border border-white/10 bg-[var(--vscode-sideBar-background)] focus-within:border-white/25 transition-colors px-3 pt-2.5 pb-2"
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            disabled={isTyping}
+            placeholder={isTyping ? "Thinking..." : "Ask anything about Sajid..."}
+            className="w-full bg-transparent border-none outline-none text-[13px] text-[var(--vscode-text-primary)] placeholder:text-[var(--vscode-text-muted)] disabled:opacity-50 pb-2"
+            aria-label="Message assistant"
+          />
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setShowPrompts((p) => !p)}
+                className="w-6 h-6 rounded-md flex items-center justify-center text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] hover:bg-white/[0.06] transition-colors"
+                title="Quick prompts"
+                aria-label="Toggle quick prompts"
+              >
+                <LuPlus size={14} />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setToolingMode((m) => (m === "portfolio" ? "website" : "portfolio"))
+                }
+                className="px-2 py-1 rounded-md text-[11px] text-[var(--vscode-text-secondary)] hover:text-[var(--vscode-text-primary)] hover:bg-white/[0.06] transition-colors capitalize"
+                title="Switch context source"
+              >
+                {toolingMode === "website" ? "Web" : "Portfolio"}
+              </button>
+
+              <button
+                type="submit"
+                disabled={!input.trim() || isTyping}
+                className={cn(
+                  "w-7 h-7 rounded-full flex items-center justify-center transition-[background-color,color,opacity] duration-150",
+                  input.trim() && !isTyping
+                    ? "bg-[var(--vscode-text-primary)] text-[var(--vscode-editor-background)] hover:opacity-90"
+                    : "bg-white/[0.08] text-[var(--vscode-text-muted)] cursor-not-allowed"
+                )}
+                title="Send"
+                aria-label="Send message"
+              >
+                <LuArrowRight size={14} />
+              </button>
+            </div>
           </div>
         </form>
       </div>
+
+      {/* Floating Bottom-Right Corner Resize Handle */}
+      {!isMobileView && !isDocked && (
+        <div
+          onPointerDown={handleResizeSeDown}
+          title="Drag to resize"
+          className="absolute right-0 bottom-0 w-4 h-4 cursor-nwse-resize z-40"
+        />
+      )}
 
       <style jsx>{`
         .custom-chat-scroll::-webkit-scrollbar {
@@ -533,11 +620,8 @@ export default function AIChat({ onClose }: { onClose: () => void }) {
           background: transparent;
         }
         .custom-chat-scroll::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.1);
           border-radius: 10px;
-        }
-        .custom-chat-scroll::-webkit-scrollbar-thumb:hover {
-          background: var(--vscode-accent);
         }
       `}</style>
     </div>

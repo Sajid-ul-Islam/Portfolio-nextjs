@@ -4,7 +4,6 @@ import {
   VscFiles,
   VscSearch,
   VscSourceControl,
-  VscDebugAlt,
   VscExtensions,
   VscAccount,
   VscSettingsGear,
@@ -25,8 +24,8 @@ type ActivityItem = {
 const topItems: ActivityItem[] = [
   { id: "explorer", icon: VscFiles, label: "Explorer", shortcut: "Ctrl+Shift+E" },
   { id: "search", icon: VscSearch, label: "Search", shortcut: "Ctrl+Shift+F" },
-  { id: "git", icon: VscSourceControl, label: "Source Control", shortcut: "Ctrl+Shift+G", badge: 1 },
-  { id: "chat", icon: VscExtensions, label: "AI Co-Pilot (Extensions)", shortcut: "Ctrl+Alt+A" },
+  { id: "git", icon: VscSourceControl, label: "Source Control", shortcut: "Ctrl+Shift+G" },
+  { id: "chat", icon: VscExtensions, label: "Assistant", shortcut: "Ctrl+Alt+A" },
   { id: "terminal", icon: VscTerminal, label: "Terminal", shortcut: "Ctrl+`" },
 ];
 

@@ -65,18 +65,18 @@ type AestheticContextType = {
 const AestheticContext = createContext<AestheticContextType | undefined>(undefined);
 
 export function AestheticProvider({ children }: { children: React.ReactNode }) {
-  const [aesthetic, setAestheticState] = useState<AestheticMode>("glassmorphism");
+  const [aesthetic, setAestheticState] = useState<AestheticMode>("classic-ide");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     try {
       const saved = localStorage.getItem("vscode-aesthetic") as AestheticMode | null;
-      if (saved && ["glassmorphism", "claymorphism", "tactical-cyber", "classic-ide"].includes(saved)) {
+      if (saved && ["glassmorphism", "claymorphism", "tactical-cyber", "quantum-future", "classic-ide"].includes(saved)) {
         setAestheticState(saved);
         document.documentElement.setAttribute("data-aesthetic", saved);
       } else {
-        document.documentElement.setAttribute("data-aesthetic", "glassmorphism");
+        document.documentElement.setAttribute("data-aesthetic", "classic-ide");
       }
     } catch (e) {}
   }, []);

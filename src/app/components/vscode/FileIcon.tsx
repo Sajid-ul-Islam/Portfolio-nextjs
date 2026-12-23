@@ -92,9 +92,6 @@ export default function FileIcon({ filename, size = 16, className }: FileIconPro
   if (lower.includes("setting")) {
     return <LuSettings {...iconProps} className={cn("text-[#F7DF1E]", className)} />;
   }
-  if (lower.includes("cybrcraft")) {
-    return <SiNextdotjs {...iconProps} className={cn("text-white", className)} />;
-  }
   if (lower.includes("docker") || lower === "dockerfile") {
     return <SiDocker {...iconProps} className={cn("text-[#2496ED]", className)} />;
   }

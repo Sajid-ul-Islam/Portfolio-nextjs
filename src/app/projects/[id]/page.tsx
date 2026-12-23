@@ -13,7 +13,7 @@ import GitDiffViewer from "../../components/vscode/GitDiffViewer";
 import { projects } from "../../data/portfolio";
 
 type ProjectPageProps = {
-  params: Promise<{ id: string }> | { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {

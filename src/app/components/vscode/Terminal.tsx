@@ -24,19 +24,18 @@ const INITIAL_FS = {
   "/": ["home", "etc", "bin", "var"],
   "/home": ["sajid"],
   "/home/sajid": ["projects", "skills", "experience", "README.md", "identity.json"],
-  "/home/sajid/projects": ["cybrcraft.tsx", "deen-ops.py", "deen-bi.py", "ecommerce.tsx", "sentinel.py", "ramadan.tsx"],
+  "/home/sajid/projects": ["deen-ops.py", "deen-bi.py", "ecommerce.tsx", "sentinel.py", "ramadan.tsx"],
   "/home/sajid/skills": ["tech_stack.json"],
   "/home/sajid/experience": ["work_history.md"],
 };
 
 const FILE_CONTENT: Record<string, string> = {
   "readme.md": "# Sajid Islam Portfolio\nWelcome to Sajid's interactive portfolio terminal. Type 'help' to view available commands.",
-  "identity.json": '{\n  "name": "Sajid Islam",\n  "role": "Co-Founder @ CybrCraft | Business & Data Analyst",\n  "status": "Available"\n}',
-  "cybrcraft.tsx": "// CybrCraft - Software Solutions & Digital Engineering\nexport default function CybrCraft() {\n  return <a href='https://cybrcraft.com'>Visit CybrCraft</a>;\n}",
+  "identity.json": '{\n  "name": "Sajid Islam",\n  "role": "Data & Business Intelligence (BI) Analyst",\n  "status": "Available"\n}',
   "ecommerce.tsx": "export default function EcomDashboard() {\n  return <div>E-Commerce Dashboard analytics</div>;\n}",
   "sentinel.py": "def analyze_security():\n    return 'Security Incident Mapping'",
   "tech_stack.json": '{\n  "skills": ["Next.js", "React", "Python", "SQL", "WordPress", "WooCommerce", "Power BI"]\n}',
-  "work_history.md": "### Work History\n- Co-Founder @ CybrCraft (https://cybrcraft.com)\n- Business Analyst @ Deen Commerce\n- IT Executive @ NZ TEX GROUP\n- Associate @ Thriving Skills\n- Jr. Executive @ Daraz Bangladesh",
+  "work_history.md": "### Work History\n- Business Analyst @ DEEN Commerce\n- Mobile App Developer @ Thriving Skills\n- Executive, IT & R&D @ NZ TEX GROUP\n- Jr. Executive @ Daraz Bangladesh",
 };
 
 function formatSqlTable(headers: string[], rows: (string | number)[][]): string {
@@ -55,11 +54,8 @@ export default function Terminal({ onClose }: TerminalProps) {
   const [activeTab, setActiveTab] = useState<TerminalTab>("TERMINAL");
   const [currentDir, setCurrentDir] = useState("/home/sajid");
   const [output, setOutput] = useState<string[]>([
-    "Developer Shell [Version 2099.4.0-CYBER]",
-    "(c) 2026-2099 Sajid Islam. All rights reserved.",
-    "",
-    "Welcome to Sajid's Neural Portfolio Shell.",
-    "Type 'help' for commands or try 'cyber', 'matrix', 'overclock', 'hack'.",
+    "Portfolio Shell — Sajid Islam",
+    "Type 'help' for available commands.",
     "",
   ]);
   const [input, setInput] = useState("");
@@ -77,7 +73,7 @@ export default function Terminal({ onClose }: TerminalProps) {
   }, [output, activeTab]);
 
   const availableCommands = useMemo(() => [
-    "help", "cyber", "matrix", "overclock", "hack", "sfx", "fde", "cybrcraft", "sql", "curl", "estimate", "skills", "projects", "experience", "contact", "neofetch", "whoami", "status", "clear", "exit", "date", "hire", "npm", "ls", "cd", "pwd", "cat"
+    "help", "sfx", "fde", "sql", "curl", "estimate", "skills", "projects", "experience", "contact", "neofetch", "whoami", "status", "clear", "exit", "date", "hire", "npm", "ls", "cd", "pwd", "cat"
   ], []);
 
   const executeCommand = (cmdStr: string) => {
@@ -94,21 +90,16 @@ export default function Terminal({ onClose }: TerminalProps) {
 
     switch (baseCmd) {
       case "help":
-        response = `AVAILABLE 2099 FUTURISTIC COMMANDS:
-  cyber             Display CybrCraft Quantum Architecture & AI Specifications
-  matrix            Initiate neural holographic digital stream
-  overclock         Simulate CPU turbo boost & trigger cyber graphics
-  hack              Simulate automated penetration & system bypass
-  sfx               Toggle futuristic Web Audio UI sound effects
+        response = `AVAILABLE COMMANDS:
   fde               Forward Deployed Engineering methodology & philosophy
-  cybrcraft         Display CybrCraft software company info & services
   sql [query]       Query live portfolio datasets (e.g. sql SELECT * FROM metrics)
-  curl [url]        Simulate HTTP GET requests (e.g. curl https://cybrcraft.com)
+  curl [url]        Simulate HTTP GET requests (e.g. curl metrics)
   estimate          Generate project scope & timeline estimate
   skills            Display categorized technical skill stacks
   experience        Display professional operational history
   projects          List summary of featured projects
   contact           Show direct contact coordinates & WhatsApp
+  sfx               Toggle subtle UI sound effects
   ls                List directory contents
   cd [dir]          Change directory
   pwd               Print working directory
@@ -118,54 +109,6 @@ export default function Terminal({ onClose }: TerminalProps) {
   status            Print system memory & uptime status
   clear             Clear the terminal screen
   exit              Close the terminal`;
-        break;
-      case "cyber":
-        soundFx.playCommandPing();
-        response = `\u001b[36m========================================================
-[CYBRCRAFT QUANTUM ARCHITECTURE // CO-FOUNDER SAJID ISLAM]
-========================================================\u001b[0m
-- CORE CO-FOUNDER : Sajid Islam (Product Mindset & Solutions Architect)
-- AGENCY LINK     : https://cybrcraft.com/
-- NEURAL ENGINE   : Multi-Agent RAG with LangGraph & Pinecone Dense Index
-- REASONING DEPTH : Multi-Hop Decomposition + BM25 Hybrid Lexical Search
-- AUTONOMOUS BOTS : High-concurrency Webhook Daemons (Telegram & WhatsApp API)
-- E-COMMERCE CORE : Deen Commerce Real-Time Telemetry & Inventory Sync
-- STREAMING MEDIA : Deakho TV Live TV Aggregation & Telemetry Platform
-- ZERO-TRUST SEC  : TLS 1.3 / Quantum-Resistant Strict Content Security
-- LATENCY BENCH   : <85ms Vector Lookups | 94.2% Domain Retrieval Precision
-\u001b[32m>> ALL NEURAL & BUSINESS ANALYTICS SYSTEMS NOMINAL.\u001b[0m`;
-        break;
-      case "matrix":
-        soundFx.playGlitch();
-        response = `\u001b[32m01001001 01001110 01001001 01010100 01001001 01000001 01010100 01001001
-ア イ ウ エ オ カ キ ク ケ コ サ シ ス セ ソ タ チ ツ テ ト ナ ニ ヌ ネ ノ
-ハ ヒ フ ヘ ホ マ ミ ム メ モ ヤ ユ ヨ ラ リ ル レ ロ ワ ヲ ン
-0 1 0 1 1 0 1 0 1 1 0 0 1 0 1 1 0 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0
->> WAKE UP, VISITOR...
->> THE MATRIX HAS YOU.
->> FOLLOW THE WHITE RABBIT TO: https://cybrcraft.com/
->> NEURAL HOLOGRAPHIC CONNECTION STABLE.\u001b[0m`;
-        break;
-      case "overclock":
-        soundFx.playGlitch();
-        if (typeof document !== "undefined") {
-          document.documentElement.classList.toggle("overclock-active");
-        }
-        response = `\u001b[33m⚡ TURBO OVERCLOCK PROTOCOL ENGAGED!
->> CLOCK FREQUENCY BOOSTED: 5.8 GHz -> 8.2 GHz (QUANTUM HARMONIC)
->> VOLTAGE RAILS: 1.35V LOCKED
->> THERMAL SENSORS: 48°C [LIQUID NITROGEN ACTIVE]
->> UI NEON GLOW CHROMA ACCELERATION: ACTIVE (Toggle with 'overclock' again)\u001b[0m`;
-        break;
-      case "hack":
-        soundFx.playCommandPing();
-        response = `\u001b[31m[!] INITIATING SECURE PENETRATION SEQUENCE...\u001b[0m
->> PROBING GATEWAY: 192.168.0.1:443 [SYN SENT]
->> BYPASSING FIREWALL RULES... [████████████████████] 100%
->> EXPLOITING BUFFER IN /api/auth... [OVERFLOW CONFIRMED]
->> EXTRACTING ROOT CERTIFICATE: 0x9AF8310E... [SUCCESS]
-\u001b[32m[+] ROOT ACCESS GRANTED: WELCOME TO SAJID ISLAM MAINFRAME.
-[+] RECRUITMENT HANDSHAKE ESTABLISHED: Contact sajid.islam.9977@gmail.com\u001b[0m`;
         break;
       case "sfx":
         {
@@ -237,27 +180,6 @@ export default function Terminal({ onClose }: TerminalProps) {
       case "date":
         response = new Date().toLocaleString();
         break;
-      case "cybrcraft":
-        response = `\u001b[35m=== CybrCraft Software Solutions ===\u001b[0m
-Official Website: https://cybrcraft.com/
-Co-Founder: Sajid Islam
-Nature: Software Solutions & Digital Engineering
-
-CORE SERVICES:
-1. Custom Web Development (Next.js, React, TypeScript, Tailwind)
-2. E-Commerce Solutions & Sync Mobile Apps (WooCommerce, REST API)
-3. LMS Platforms (Course management, Video streaming, Payments)
-4. AI Bots & Business Automation (Telegram Bot API, WhatsApp, RAG)
-5. Ongoing Maintenance & 24/7 Support Mindset
-
-DELIVERED CLIENTS:
-- Epscy (E-Commerce)
-- Normal Delivery BD (Healthcare & Doctor Directory)
-- Rihab Typing (Typing & PRO Services)
-- Solevia Shop (E-Commerce)
-- Shotomul (Business & Legal Services)
-Direct Consultation: Type 'estimate' or visit /estimator`;
-        break;
       case "fde":
       case "forward-deployed":
       case "forwarddeployed":
@@ -273,14 +195,13 @@ CORE FDE PILLARS:
 
 2. RAPID PRODUCTION PROTOTYPING (PoC to Production)
    - Delivering working Next.js web applications, SQL pipelines, and Agentic RAG workflows in days, not quarters.
-   - Eliminating bloat: building high-leverage software that directly addresses high-friction bottlenecks.
+   - Cutting bloat: building focused software that fixes the real bottlenecks.
 
 3. QUANTIFIABLE ENTERPRISE ROI & SUSTAINABILITY
    - Designing self-healing data pipelines and automated bot integrations (Telegram/WhatsApp).
    - Training internal teams and instrumenting telemetry dashboards for sustained adoption.
 
 TRACK RECORD:
-- CybrCraft (cybrcraft.com): Forward-deployed digital engineering for e-commerce, LMS & businesses.
 - Deen Commerce: Real-time inventory intelligence, reducing stockout latency.
 - Daraz (Alibaba Group): Automated partner acquisition pipeline yielding 50% vendor network growth.`;
         break;
@@ -330,21 +251,8 @@ TRACK RECORD:
         break;
       case "curl":
         {
-          const url = args[0] || "https://cybrcraft.com/api/status";
-          if (url.includes("cybrcraft")) {
-            response = `HTTP/2 200 OK
-content-type: application/json; charset=utf-8
-server: cybrcraft-edge-gateway
-
-{
-  "status": "ONLINE",
-  "company": "CybrCraft",
-  "url": "https://cybrcraft.com/",
-  "services": ["Web Development", "E-Commerce", "LMS", "AI Automation"],
-  "coFounder": "Sajid Islam",
-  "rating": "5.0 ★★★★★"
-}`;
-          } else if (url.includes("metrics")) {
+          const url = args[0] || "metrics";
+          if (url.includes("metrics")) {
             response = `HTTP/2 200 OK
 content-type: application/json
 
@@ -364,7 +272,7 @@ content-type: application/json
         }
         break;
       case "estimate":
-        response = `\u001b[36m=== CybrCraft Project Scope Estimator ===\u001b[0m
+        response = `\u001b[36m=== Project Scope Estimator ===\u001b[0m
 - Web Apps: ~14 days (Next.js, React, Tailwind)
 - E-Commerce: ~20 days (WooCommerce, Multi-channel Sync)
 - LMS Platforms: ~25 days (Video Streaming, Portals)
@@ -384,7 +292,7 @@ Or initiate inquiry directly: https://wa.me/+8801824526054`;
 - Email:    ${personalInfo.email}
 - WhatsApp: ${personalInfo.whatsapp}
 - GitHub:   ${personalInfo.github}
-- Website:  https://cybrcraft.com/`;
+- Portfolio: ${personalInfo.portfolio}`;
         break;
       case "projects":
         response = projects.slice(0, 6).map(p => `• \u001b[34m${p.title}\u001b[0m (${p.technologies.slice(0, 3).join(", ")})\n  ${p.description}`).join("\n\n");

@@ -118,9 +118,9 @@ export type Testimonial = {
 
 export const siteMeta = {
   name: "Sajid Islam",
-  title: "Sajid Islam | Forward Deployed Engineer & Solutions Architect",
+  title: "Sajid Islam | Data & Business Intelligence (BI) Analyst",
   description:
-    "Forward Deployed Engineer & Co-Founder @ CybrCraft — embedding directly with enterprise operations to architect, prototype, and ship custom AI workflows, data pipelines, and production software solutions.",
+    "Data & Business Intelligence Analyst combining e-commerce operations, SQL/Python reporting, Power BI/Tableau dashboards, and workflow automation.",
   url: "https://sajid-ul-islam.vercel.app",
   ogImage: "/img/profile.jpg",
 };
@@ -171,7 +171,7 @@ export const projects: Project[] = [
       "Interactive Hugging Face Space displaying global economic KPIs by country and organization, powered by machine learning models and Python data analytics.",
     longDescription:
       "Built as part of the PGD in Data Science & Business Analytics (2025), Global Economical Analytics is an interactive web application hosted on Hugging Face Spaces that surfaces macroeconomic KPIs across countries and organizations using ML models and Python analytics.",
-    image: "/img/projects/platform.png",
+    image: "/img/projects/economic_live.png",
     technologies: ["Python", "Machine Learning", "Pandas", "Plotly", "Data Analytics", "Hugging Face"],
     liveUrl: "https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics",
     featured: true,
@@ -195,69 +195,10 @@ export const projects: Project[] = [
       "Collection of interactive Python and Streamlit data applications for exploratory data analysis, reporting, and business intelligence.",
     longDescription:
       "A suite of live Streamlit web applications demonstrating rapid BI prototyping, interactive filtering, and Python-based data storytelling.",
-    image: "/img/projects/platform.png",
+    image: "/img/projects/streamlit_live.png",
     technologies: ["Python", "Streamlit", "Pandas", "NumPy", "Plotly", "Data Visualization"],
     liveUrl: "https://share.streamlit.io/user/saajiidi",
     featured: true,
-  },
-  {
-    id: "cybrcraft",
-    title: "CybrCraft — Software Solution Company",
-    description:
-      "A software solution & digital engineering company co-founded to build modern custom web applications, e-commerce stores, LMS platforms, and business automation workflows.",
-    longDescription:
-      "CybrCraft (cybrcraft.com) is a full-service software solution and digital engineering company co-founded to deliver high-performance, conversion-driven digital products. Specializing in bespoke web development, scalable WooCommerce platforms with synchronized mobile apps, robust LMS learning management systems, and automated customer communication integrations.",
-    image: "/img/projects/platform.png",
-    liveUrl: "https://cybrcraft.com/",
-    gitDiff: {
-      filename: "cybrcraft_core.ts",
-      oldCode: `// Traditional static website architecture
-export function renderWebsite(clientReq) {
-    return generateStaticHtml(clientReq);
-}`,
-      newCode: `// Modern full-service digital solution stack
-export async function bootstrapCybrCraftService(clientSpec: SolutionSpec) {
-    const webApp = await initHighPerformanceEngine(clientSpec.web);
-    const commerce = await syncOmnichannelCommerce(clientSpec.store);
-    const automation = await configureBotIntegrations(clientSpec.workflows);
-    return { webApp, commerce, automation, status: 'ONLINE' };
-}`,
-    },
-    featured: true,
-    technologies: [
-      "Next.js",
-      "React",
-      "WordPress",
-      "WooCommerce",
-      "LMS",
-      "Tailwind CSS",
-      "Python",
-      "Software Solutions",
-    ],
-    caseStudy: {
-      role: "Co-Founder & Solution Architect",
-      timeline: "2026",
-      problem:
-        "Organizations frequently struggle with fragmented software development, slow web performance, disjointed e-commerce architectures, and disconnected customer communication channels.",
-      solution:
-        "Co-founded CybrCraft to deliver complete, enterprise-grade digital software solutions — from responsive custom web applications to headless e-commerce, LMS platforms, and multi-channel automation bots.",
-      impact: [
-        "Architected and shipped modern software solutions across multiple industries (E-commerce, Healthcare, Professional Services, LMS).",
-        "Built synchronized omnichannel workflows integrating web stores with automated customer messaging.",
-        "Delivered responsive, high-performance web benchmarks and 24/7 reliability for deployed client systems.",
-      ],
-      metrics: [
-        { label: "Company", value: "cybrcraft.com" },
-        { label: "Portfolio", value: "E-Commerce, Web, LMS" },
-        { label: "Solutions", value: "Web, App & Automation" },
-      ],
-    },
-    missionLogs: [
-      ">> Initializing CybrCraft core architecture...",
-      ">> Deploying web development & e-commerce solution engines...",
-      ">> Syncing LMS & omnichannel bot integrations...",
-      ">> CybrCraft operational and live at https://cybrcraft.com/.",
-    ],
   },
   {
     id: "deen-commerce",
@@ -752,7 +693,7 @@ def process_data(file_path):
     title: "Global Economics Dashboard",
     description:
       "Designed an interactive product for exploring global economic indicators — enabling researchers and analysts to compare country-level trends in one unified experience instead of juggling scattered data sources.",
-    image: "/img/projects/economic.png",
+    image: "/img/projects/economic_live.png",
     featured: true,
     technologies: ["Streamlit", "Python", "Economics", "Data Visualization"],
     caseStudy: {
@@ -997,7 +938,7 @@ def process_data(file_path):
     title: "Economic Analysis",
     description:
       "Designed an analysis product exploring GDP vs debt correlation across global economies — translating complex macroeconomic data into clear, interpretable visual narratives.",
-    image: "/img/projects/economic.png",
+    image: "/img/projects/economic_live.png",
     liveUrl: "https://sajid-ul-islam.github.io/Economic-Analysis-GDP-vs-Debt-Correlation/",
     featured: false,
     technologies: ["Data Analysis", "Economics", "Python"],
@@ -1130,7 +1071,7 @@ def process_data(file_path):
     title: "Tableau Portfolio",
     description:
       "Created a BI portfolio product showcasing interactive dashboards across demographics, economics, and security — demonstrating end-to-end analytics product thinking.",
-    image: "/img/projects/tableau.png",
+    image: "/img/projects/streamlit_live.png",
     liveUrl: "https://public.tableau.com/app/profile/sajid.islam4721/viz/MuslimPopulationbyEthinicity/Dashboard1",
     featured: false,
     technologies: ["Tableau", "Data Visualization"],
@@ -1200,70 +1141,6 @@ export const fileTree: FileTreeSection[] = [
         extension: "py",
       },
       {
-        id: "cybrcraft-link",
-        label: "cybrcraft",
-        href: "/projects/cybrcraft",
-        icon: "globe",
-        extension: "tsx",
-        indent: true,
-      },
-      {
-        id: "deen-commerce-link",
-        label: "deen_commerce",
-        href: "/projects/deen-commerce",
-        icon: "globe",
-        extension: "tsx",
-        indent: true,
-      },
-      {
-        id: "deen-commerce-live",
-        label: "deen_commerce_live",
-        href: "/github-pages?site=deencommerce",
-        icon: "globe",
-        extension: "html",
-        indent: true,
-      },
-      {
-        id: "desco-bot",
-        label: "desco_bot",
-        href: "/projects/desco-telegram-bot",
-        icon: "bot",
-        extension: "py",
-        indent: true,
-      },
-      {
-        id: "woocom-bot",
-        label: "woocom_bot",
-        href: "/projects/woocom-telegram-bot",
-        icon: "bot",
-        extension: "py",
-        indent: true,
-      },
-      {
-        id: "woocom-whatsapp",
-        label: "woocom_whatsapp",
-        href: "/projects/woocom-whatsapp-bot",
-        icon: "bot",
-        extension: "py",
-        indent: true,
-      },
-      {
-        id: "deakho-tv",
-        label: "deakho_tv",
-        href: "/projects/deakho-tv",
-        icon: "bot",
-        extension: "js",
-        indent: true,
-      },
-      {
-        id: "agentic-rag-link",
-        label: "agentic_rag",
-        href: "/projects/agentic-rag",
-        icon: "bot",
-        extension: "py",
-        indent: true,
-      },
-      {
         id: "education",
         label: "Education",
         href: "/education",
@@ -1278,38 +1155,17 @@ export const fileTree: FileTreeSection[] = [
         extension: "jsx",
       },
       {
-        id: "estimator",
-        label: "estimator",
-        href: "/estimator",
-        icon: "zap",
-        extension: "tsx",
-      },
-      {
         id: "settings",
         label: "settings",
         href: "/settings.json",
         icon: "settings",
         extension: "mjs",
       },
-      {
-        id: "github-pages",
-        label: "Live Browser",
-        href: "/github-pages",
-        icon: "globe",
-        extension: "html",
-      },
     ],
   },
 ];
 
 export const socialLinks: SocialLink[] = [
-  {
-    id: "cybrcraft",
-    name: "CybrCraft",
-    url: "https://cybrcraft.com/",
-    icon: "globe",
-    color: "#762cff",
-  },
   {
     id: "linkedin",
     name: "LinkedIn",
@@ -1425,24 +1281,6 @@ export const skillGroups: SkillGroup[] = [
 
 export const experiences: Experience[] = [
   {
-    id: "cybrcraft",
-    title: "Co-Founder",
-    company: "CybrCraft",
-    location: "Dhaka, Bangladesh",
-    startDate: "2026",
-    current: true,
-    website: "https://cybrcraft.com/",
-    description:
-      "Co-founded CybrCraft, a digital software solutions and engineering company delivering high-performance custom web applications, modern e-commerce stores, LMS platforms, and custom business automation workflows.",
-    highlights: [
-      "Co-founded and scaled CybrCraft to deliver high-performance custom web applications, e-commerce stores, and enterprise LMS platforms",
-      "Leading technical architecture, product strategy, and digital solutions for local and international clients",
-      "Spearheading end-to-end client solution delivery across modern web stacks, WooCommerce synchronization, and growth automation",
-    ],
-    technologies: ["Next.js", "React", "WordPress", "WooCommerce", "LMS", "Python", "Product Strategy", "Software Architecture"],
-    logo: "https://www.google.com/s2/favicons?domain=cybrcraft.com&sz=128",
-  },
-  {
     id: "deencommerce",
     title: "Business Analyst",
     company: "DEEN Commerce",
@@ -1453,7 +1291,6 @@ export const experiences: Experience[] = [
     description:
       "Develop sales and business analysis dashboards alongside day-to-day sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 monthly orders during campaigns.",
     highlights: [
-      "Develop sales and business analysis dashboards alongside day-to-day sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 monthly orders during campaigns",
       "Analyze sales, order-fulfilment, and CRM data to support operational monitoring and management decision-making",
       "Automated recurring order-processing and reporting workflows—replacing manual address verification with a Pathao API address-normalization/validation pipeline and syncing courier customer ratings directly into the internal workspace",
       "Built automated daily sales and order-dispatch reporting pipelines to eliminate repetitive manual spreadsheet compilation across 1,000+ regular and 1,500–2,000 campaign monthly orders",
@@ -1498,22 +1335,6 @@ export const experiences: Experience[] = [
     logo: "https://www.google.com/s2/favicons?domain=nztexgroup.com&sz=128",
   },
   {
-    id: "thrivingskills",
-    title: "Associate – Online Sales & Customer Supports",
-    company: "Thriving Skills",
-    location: "Gulshan, Dhaka",
-    startDate: "Oct 2023",
-    endDate: "Jan 2024",
-    description:
-      "Owned marketplace analysis and sales strategy as product problems — designing data-driven outreach workflows and CRM processes that improved customer loyalty and retention.",
-    highlights: [
-      "Designed and executed targeted sales strategies by analyzing marketplace data — identifying growth opportunities that increased revenue",
-      "Managed CRM as a product, improving retention through data-driven process improvements",
-    ],
-    technologies: ["Market Analysis", "CRM", "Product Strategy"],
-    logo: "https://www.google.com/s2/favicons?domain=thrivingskills.com&sz=128",
-  },
-  {
     id: "daraz",
     title: "Jr. Executive, Marketplace",
     company: "Daraz Bangladesh",
@@ -1523,45 +1344,12 @@ export const experiences: Experience[] = [
     description:
       "Supported seller acquisition and product acquisition, managing relationships with 150+ marketplace sellers, including 5+ Daraz Mall sellers.",
     highlights: [
-      "Supported seller acquisition and product acquisition, managing relationships with 150+ marketplace sellers, including 5+ Daraz Mall sellers",
       "Worked with category-wise Key Account Managers (KAMs) and top sellers during campaigns on product-price optimization, considering seller stock levels and competitor prices inside and outside Daraz",
       "Contributed to a team-wide improvement in seller acquisition: the reported average increased from 12–15 to 25–30 sellers per agent per month (2020 vs. 2021) after executing a targeted follow-up approach with existing unverified sellers",
       "Ranked 4th in the 11.11 campaign (2021) and 3rd in 12.12 seller cost-optimization support among KAM teams",
     ],
     technologies: ["Marketplace", "Seller Acquisition", "Price Optimization", "Key Account Management"],
     logo: "https://www.google.com/s2/favicons?domain=daraz.com.bd&sz=128",
-  },
-  {
-    id: "hungrynaki",
-    title: "Associate – Home Kitchen & Street Food",
-    company: "HungryNaki (Sister concern of Daraz)",
-    location: "Banani, Dhaka",
-    startDate: "Jul 2021",
-    endDate: "Jan 2022",
-    description:
-      "Owned growth strategy as a product problem — identifying 15% growth opportunities through marketplace analysis and designing partner acquisition initiatives that expanded the network by 25%.",
-    highlights: [
-      "Identified 15% growth opportunities through in-depth marketplace analysis — translating data into product and strategy recommendations",
-      "Designed and led partner acquisition initiatives that expanded the partner network by 25%",
-      "Leveraged BI tools to identify hyper-local food trends, informing menu and marketing product decisions",
-    ],
-    technologies: ["Growth Strategy", "Product Analytics", "BI Tools"],
-    logo: "https://www.google.com/s2/favicons?domain=hungrynaki.com&sz=128",
-  },
-  {
-    id: "gearmaster",
-    title: "Co-Founder",
-    company: "Gear Master",
-    startDate: "2024",
-    current: true,
-    description:
-      "Leading product and business operations for a bike accessories retail startup — owning inventory strategy, sales growth, and multi-channel customer engagement as integrated product decisions.",
-    highlights: [
-      "Leading end-to-end business operations — from product sourcing and inventory strategy to multi-channel customer engagement",
-      "Managing sales growth through data-driven pricing, promotion, and customer experience decisions",
-    ],
-    technologies: ["Retail", "Business Management", "Product Operations"],
-    logo: "https://www.google.com/s2/favicons?domain=github.com&sz=128",
   },
 ];
 
@@ -1604,7 +1392,7 @@ export const education: Education[] = [
 
 export const personalInfo = {
   name: "Sajid Islam",
-  title: "Data & Business Intelligence (BI) Analyst | Co-Founder @ CybrCraft",
+  title: "Data & Business Intelligence (BI) Analyst",
   email: "sajid.islam.chowdhury@gmail.com",
   whatsapp: "https://wa.me/+8801824526054?text=",
   github: "https://github.com/Sajid-ul-Islam",

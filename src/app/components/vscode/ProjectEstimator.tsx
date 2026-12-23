@@ -140,7 +140,7 @@ export default function ProjectEstimator() {
   const selectedAddonObjects = ADD_ONS.filter((a) => selectedAddons.includes(a.id));
 
   const generateWhatsAppMessage = () => {
-    const text = `Hello Sajid, I'm interested in a project scope through CybrCraft:
+    const text = `Hello Sajid, I'm interested in a project scope:
 - Service: ${currentService.name}
 - Add-ons: ${selectedAddonObjects.map((a) => a.name).join(", ") || "None"}
 - Timeline: Approx. ${totalDays} days (${timelineUrgency === "accelerated" ? "Accelerated Sprint" : "Standard Delivery"})
@@ -162,7 +162,7 @@ Let's discuss this project!`;
             <div className="flex items-center gap-2 mb-2">
               <Badge variant="info" className="font-mono text-[10px]">
                 <LuSparkles className="inline mr-1" />
-                CybrCraft Project Engineering
+                Project Scoping Tool
               </Badge>
               <Badge className="font-mono text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
                 Instant Brief Generator
@@ -175,15 +175,6 @@ Let's discuss this project!`;
               Configure your software solution, calculate delivery timeline, inspect the recommended technology stack, and export an instant project brief.
             </p>
           </div>
-          <a
-            href="https://cybrcraft.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[var(--vscode-accent)] text-vscode-xs font-mono font-bold text-[var(--vscode-text-primary)] hover:text-[var(--vscode-accent)] transition-all flex-shrink-0"
-          >
-            Visit cybrcraft.com
-            <LuExternalLink size={14} />
-          </a>
         </div>
       </div>
 

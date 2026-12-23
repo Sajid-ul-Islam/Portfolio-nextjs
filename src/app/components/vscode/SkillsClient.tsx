@@ -43,10 +43,10 @@ function SkillCard({ name, category }: SkillCardProps) {
       whileHover={{ scale: 1.01 }}
       whileTap={{ scale: 0.99 }}
       className={cn(
-        "flex items-center gap-3 px-4 py-3 rounded-xl",
-        "bg-white/[0.02] border border-white/5",
-        "hover:border-[var(--vscode-accent)]/30 hover:bg-white/[0.05]",
-        "transition-all duration-300 group shadow-sm"
+        "flex items-center gap-3 px-4 py-3 rounded-lg",
+        "bg-white/[0.02] border border-[var(--vscode-border)]",
+        "hover:border-white/20 hover:bg-white/[0.04]",
+        "transition-[border-color,background-color] duration-150 group"
       )}
     >
       <div className="w-8 h-8 flex-shrink-0 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors border border-white/5">
@@ -95,9 +95,9 @@ function AccordionSection({
     <motion.div
       variants={itemVariants}
       className={cn(
-        "border border-[var(--vscode-border)] rounded-2xl overflow-hidden bg-white/[0.01] backdrop-blur-sm",
-        "transition-all duration-300",
-        isOpen && "border-[var(--vscode-accent)]/30 shadow-lg shadow-black/10 bg-white/[0.02]"
+        "border border-[var(--vscode-border)] rounded-xl overflow-hidden bg-[var(--vscode-card-bg)]",
+        "transition-[border-color,background-color] duration-200",
+        isOpen && "border-white/15"
       )}
     >
       <button
